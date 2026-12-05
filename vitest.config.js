@@ -1,0 +1,2 @@
+import { defineConfig } from 'vitest/config';
+export default defineConfig({ test: { include: ['tests/**/*.test.js'], reporters: ['default', 'junit'], outputFile: { junit: 'test-results/junit.xml' }, testTimeout: 15000 } });

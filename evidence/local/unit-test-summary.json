@@ -1,0 +1,233 @@
+{
+  "numTotalTests": 56,
+  "numPassedTests": 56,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "success": true,
+  "cases": [
+    {
+      "name": "preparación y confirmación prepara cinco archivos sin escribirlos ni afirmar que Docker pasó",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación no aplica sin autorización y aplica con autorización explícita",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación conserva respaldo de archivo existente al reemplazarlo",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación rechaza una edición del destino posterior al análisis sin tocarla",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación rechaza entradas que cambiaron después del análisis",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación comprueba de nuevo después de mostrar la aprobación",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación guarda una propuesta inspeccionable",
+      "status": "passed"
+    },
+    {
+      "name": "preparación y confirmación revierte archivos escritos si una operación posterior falla",
+      "status": "passed"
+    },
+    {
+      "name": "datos faltantes y alcance pregunta cuando el puerto no puede confirmarse",
+      "status": "passed"
+    },
+    {
+      "name": "datos faltantes y alcance no inventa puerto cuando dos fuentes discrepan",
+      "status": "passed"
+    },
+    {
+      "name": "datos faltantes y alcance señala falta de script de inicio",
+      "status": "passed"
+    },
+    {
+      "name": "datos faltantes y alcance rechaza dependencia de base de datos del alcance inicial",
+      "status": "passed"
+    },
+    {
+      "name": "datos faltantes y alcance requiere lockfile y rechaza puerto o ruta inseguros",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea ../secret.txt",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea /etc/passwd",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea C:/secret.txt",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea .env",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea node_modules/lib/index.js",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea .git/config",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea id_rsa",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea private.key",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura bloquea a/../../x",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura no inventaría archivos ocultos o secretos",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura rechaza enlaces simbólicos en lectura y en padres de salida",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura rechaza propuestas con archivos o contenido arbitrario",
+      "status": "passed"
+    },
+    {
+      "name": "límites de lectura y escritura rechaza propuestas preparadas para otra carpeta",
+      "status": "passed"
+    },
+    {
+      "name": "bucle real de herramientas con transporte simulado el modelo lee un archivo y propone usando resultados de la herramienta",
+      "status": "passed"
+    },
+    {
+      "name": "bucle real de herramientas con transporte simulado devuelve al modelo error de herramienta no autorizada y corta el bucle",
+      "status": "passed"
+    },
+    {
+      "name": "bucle real de herramientas con transporte simulado no acepta una propuesta con puerto inventado por el modelo",
+      "status": "passed"
+    },
+    {
+      "name": "bucle real de herramientas con transporte simulado rechaza salida sin herramientas y errores HTTP sin exponer cuerpo sensible",
+      "status": "passed"
+    },
+    {
+      "name": "bucle real de herramientas con transporte simulado explica un informe depurando credenciales",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI accepts completed success for same revision",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"head_sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"head_branch\":\"other\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"head_repository\":{\"full_name\":\"attacker/fork\"}}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"repository\":{\"full_name\":\"attacker/fork\"}}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"event\":\"pull_request\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"path\":\".github/workflows/fake.yml\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"conclusion\":\"failure\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"conclusion\":\"cancelled\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI rejects unsupported run properties {\"status\":\"in_progress\"}",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI does not accept an old success after a newer failure",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI fails closed on API rejection",
+      "status": "passed"
+    },
+    {
+      "name": "CD requires exact, trusted and current CI reads later pages before choosing the latest trustworthy run",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate requires all twelve favorable observations",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate one failure fails acceptance without declaring a critical sequence",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate three consecutive confirmed failures raise a critical flag",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate missing is not a favorable observation or a confirmed failure",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate a network exception is preserved as a failed request",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate body disposal failure never duplicates an observation",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate does not retry indefinitely when startup fails",
+      "status": "passed"
+    },
+    {
+      "name": "supervision keeps failure and missing observations separate the demo smoke rejects a different service returning HTTP 200",
+      "status": "passed"
+    },
+    {
+      "name": "separate workflows and independently usable generated consumers CI does not contain registry login or push",
+      "status": "passed"
+    },
+    {
+      "name": "separate workflows and independently usable generated consumers CD is manual and its execute job depends on publish",
+      "status": "passed"
+    },
+    {
+      "name": "separate workflows and independently usable generated consumers the actual CD gate and observer embed the same functions covered by unit tests",
+      "status": "passed"
+    },
+    {
+      "name": "separate workflows and independently usable generated consumers generated workflows do not require scripts from our assistant",
+      "status": "passed"
+    }
+  ]
+}

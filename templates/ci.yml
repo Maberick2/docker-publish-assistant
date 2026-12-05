@@ -1,0 +1,56 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Instalar dependencias y ejecutar pruebas
+        run: |
+          mkdir -p evidence
+          npm ci --ignore-scripts
+          npm test --if-present 2>&1 | tee evidence/unit-tests.txt
+      - name: Construir candidato sin publicar
+        run: docker build --platform linux/amd64 -t candidate:ci . 2>&1 | tee evidence/build.txt
+      - name: Comprobar respuesta HTTP
+        env:
+          CHECK_URL: http://127.0.0.1:18080__HEALTH_PATH__
+        run: |
+          docker run -d --name ci-app -p 127.0.0.1:18080:__PORT__ -e PORT=__PORT__ candidate:ci
+          node --input-type=module <<'NODE'
+          for(let i=0;i<30;i++) {
+            try { const r=await fetch(process.env.CHECK_URL,{signal:AbortSignal.timeout(3000)}); const body=await r.text(); if(r.ok && body.length) { console.log('Respuesta HTTP comprobada'); process.exit(0); } } catch {}
+            await new Promise(r=>setTimeout(r,1000));
+          }
+          throw new Error('La aplicación no respondió durante el arranque');
+          NODE
+      - name: Conservar diagnósticos y retirar contenedor
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker logs ci-app > evidence/container.txt 2>&1 || true
+          docker rm -f ci-app || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: ci-${{ github.sha }}
+          path: evidence/
+          retention-days: 14

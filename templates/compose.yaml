@@ -1,0 +1,14 @@
+services:
+  app:
+    image: ${APP_IMAGE:?APP_IMAGE debe indicar la imagen publicada por digest}
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-18080}:__PORT__"
+    environment:
+      PORT: "__PORT__"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

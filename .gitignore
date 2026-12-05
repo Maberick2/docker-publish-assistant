@@ -1,0 +1,9 @@
+node_modules/
+.docker-assistant/
+.env
+.env.*
+!.env.example
+coverage/
+test-results/
+artifacts/
+*.log

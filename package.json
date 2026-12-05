@@ -1,0 +1,23 @@
+{
+  "name": "docker-publish-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Asistente local para preparar aplicaciones Node HTTP para Docker con Gemini y revisión humana",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "docker-publish-assistant": "src/cli.js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "node --check src/cli.js && node --check src/core.js && node --check src/gemini.js && node --check src/paths.js && node --check src/templates.js",
+    "start": "node src/cli.js"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

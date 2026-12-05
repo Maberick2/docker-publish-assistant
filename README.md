@@ -1,0 +1,124 @@
+# Asistente para preparar aplicaciones Node.js con Docker
+
+Este programa local ayuda a revisar una aplicación HTTP sencilla, pregunta por los datos que faltan y prepara una propuesta de Dockerfile, `.dockerignore`, Compose y dos workflows separados. La persona revisa la propuesta antes de escribirla en su proyecto.
+
+Repositorio del proyecto: [Maberick2/docker-publish-assistant](https://github.com/Maberick2/docker-publish-assistant). El destino de imagen configurado para la demostración es `makalister2/docker-publish-assistant-demo` en Docker Hub; su publicación se acredita con la ejecución CD y el digest correspondiente.
+
+El agente usa Gemini mediante herramientas limitadas. No necesita modificar el repositorio oficial de Docker Login Action. La línea `uses: docker/login-action` aparece después, en el workflow de publicación, para iniciar sesión en Docker Hub. Esa acción no inicia al agente, no construye y no publica la imagen por sí sola.
+
+## Recorrido
+
+```mermaid
+flowchart TD
+  A[Usuario selecciona una carpeta local] --> B[Agente lee archivos permitidos y pregunta]
+  B --> C[Propuesta y diferencias]
+  C --> D[Usuario autoriza la escritura]
+  D --> E[Archivos en el repositorio de la aplicación]
+  E --> F[CI: comprobaciones sin credenciales de publicación]
+  F --> G[CD manual: verifica CI de la misma revisión]
+  G --> H[Construye y prueba una imagen local]
+  H --> I[Login Action autentica]
+  I --> J[Docker publica la misma imagen]
+  J --> K[Otro job recupera por digest y ejecuta con Compose]
+  K --> L[Doce observaciones, informes y cierre]
+```
+
+## Antes de empezar
+
+- Node.js compatible con el campo `engines` de `package.json` y npm.
+- Docker Desktop con el motor Linux en funcionamiento para las pruebas de contenedores.
+- Una aplicación Node.js HTTP sin base de datos indispensable, con `package.json`, archivo de bloqueo y comando de inicio.
+- Para IA real: acceso a Gemini y las variables de entorno `GEMINI_API_KEY` y `GEMINI_MODEL`. No pegues esas claves en los archivos del proyecto.
+- Para publicar: repositorio propio de GitHub, cuenta Docker Hub y repositorio de imagen público.
+
+## Instalación y comprobaciones
+
+Abre una terminal en esta carpeta:
+
+```powershell
+npm ci
+npm test
+npm run check
+```
+
+Los casos con respuestas simuladas comprueban el programa sin llamar al proveedor. Una prueba simulada aprobada no acredita que una petición real a Gemini haya funcionado.
+
+## Dos modos que conviene distinguir
+
+**Gemini:** el modelo participa en el análisis mediante llamadas a funciones. El programa controla las rutas y las operaciones permitidas. Las respuestas del modelo se validan antes de considerarse propuestas. El modelo propone datos y explica sus decisiones; el programa compone los cinco archivos mediante plantillas controladas, sin aceptar código arbitrario redactado por el modelo.
+
+**Offline:** genera una referencia determinista para practicar y probar las herramientas. Sus resultados se identifican como `offline`; no son evidencia de uso real de IA.
+
+Las instrucciones exactas del CLI se pueden consultar con:
+
+```powershell
+node src/cli.js --help
+```
+
+Para empezar desde una aplicación sin configuración Docker, prepara una copia que contenga solo su código y manifiestos:
+
+```powershell
+New-Item -ItemType Directory -Path demo-usuario
+Copy-Item examples/node-http/package.json, examples/node-http/package-lock.json, examples/node-http/server.js, examples/node-http/server.test.js -Destination demo-usuario
+node src/cli.js analyze demo-usuario --offline --port 3000 --health-path /salud
+node src/cli.js apply demo-usuario --proposal demo-usuario/.docker-assistant/proposal.json
+```
+
+El último comando muestra los cambios y solicita escribir `APLICAR`. Esta práctica es offline: no atribuyas su propuesta a Gemini. Para el recorrido real, configura las variables del proveedor y analiza otra copia omitiendo `--offline`:
+
+```powershell
+node src/cli.js analyze demo-usuario --port 3000 --health-path /salud
+```
+
+El análisis y la aplicación de la propuesta son operaciones distintas. Examina las preguntas pendientes y las diferencias antes de escribir. No uses una aplicación con datos privados para la primera demostración. Si vuelves a analizar una carpeta ya preparada, el programa debe distinguir archivos nuevos, existentes e idénticos.
+
+## CI y CD separados
+
+| Archivo | Inicio | Responsabilidad |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | Push, pull request o solicitud manual | Pruebas del asistente y comprobaciones de la aplicación de ejemplo. |
+| `.github/workflows/cd.yml` | Solicitud manual sobre la rama principal | Comprobar CI de la misma revisión, construir, probar, autenticar, publicar y ejecutar la imagen. |
+
+En CD configura estas variables de Actions:
+
+| Tipo | Nombre | Contenido |
+| --- | --- | --- |
+| Variable | `DOCKERHUB_USERNAME` | Usuario de Docker Hub. |
+| Variable | `DOCKERHUB_IMAGE` | Destino `usuario/nombre-de-imagen`, público para el segundo trabajo. |
+| Secret | `DOCKERHUB_TOKEN` | Token con permiso de publicación en ese destino. |
+
+El token de Docker Hub pertenece al job que publica; no se envía al modelo. La clave de Gemini pertenece al asistente local; no se introduce en el Dockerfile ni en la imagen de la aplicación.
+
+## Construcción y ejecución locales de la aplicación de ejemplo
+
+Estos comandos prueban la aplicación y las herramientas de observación. No publican una imagen:
+
+```powershell
+docker build -t docker-assistant-demo:local examples/node-http
+docker run -d --name docker-assistant-demo -p 127.0.0.1:18080:3000 docker-assistant-demo:local
+node scripts/smoke.js http://127.0.0.1:18080/salud
+node scripts/monitor.js http://127.0.0.1:18080/salud evidence/local-monitor.json
+docker logs docker-assistant-demo
+docker rm -f docker-assistant-demo
+```
+
+El nombre del contenedor es exclusivo de este ejemplo. Si ya existe, revisa a qué ejecución pertenece antes de retirarlo. En CI/CD el proyecto Compose usa un nombre asociado a la ejecución.
+
+## Qué se comprueba al publicar
+
+La publicación se vincula al commit aceptado. Primero se construye una imagen local de una plataforma y se comprueba su respuesta. Luego Docker Login Action autentica y Docker publica ese mismo objeto, sin reconstruirlo entre prueba y publicación. Se conserva la identidad local y el digest remoto.
+
+En un job distinto, Compose recupera la imagen pública por digest. Las doce observaciones nominales deben ser favorables. Tres fallos consecutivos generan un aviso crítico; esa regla no convierte los otros fallos en éxitos. Los registros se guardan antes de intentar el cierre.
+
+La dirección local del runner sirve durante la prueba. No queda un sitio público permanente al terminar el workflow.
+
+## Documentación y evidencia
+
+- [Correspondencia con la primera parte y los requisitos](docs/REQUIREMENTS.md).
+- [Inventario de evidencias y capturas](docs/EVIDENCIAS.md).
+- [Mantenimiento y regresión](docs/MANTENIMIENTO.md).
+- [Texto base para el reporte de implementación](docs/SEGUNDA_PARTE.md).
+
+Los resultados deben leerse en el inventario de evidencias. La existencia de estos archivos no demuestra una ejecución remota ni una publicación en Docker Hub.
+
+En la primera comprobación local registrada se aprobaron 56 pruebas de Vitest. También se ejecutó el ejemplo en Docker y se obtuvieron doce observaciones favorables. Los archivos saneados se conservan en `evidence/local/`; la integración con Gemini real permanece pendiente hasta configurar una clave y un modelo disponibles. Las pruebas del transporte simulado se identifican como `mocked-provider` y la práctica determinista como `offline`.

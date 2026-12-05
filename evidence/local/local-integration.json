@@ -1,0 +1,104 @@
+{
+  "observedAt": "2026-12-05T21:53:50.801Z",
+  "smoke": {
+    "passed": true,
+    "attempt": 2,
+    "status": 200
+  },
+  "monitor": {
+    "url": "http://127.0.0.1:18080/salud",
+    "expected": 12,
+    "observed": 12,
+    "favorable": 12,
+    "missing": 0,
+    "critical": false,
+    "passed": true,
+    "samples": [
+      {
+        "index": 1,
+        "observedAt": "2026-12-05T21:53:39.632Z",
+        "durationMs": 15,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 2,
+        "observedAt": "2026-12-05T21:53:40.661Z",
+        "durationMs": 8,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 3,
+        "observedAt": "2026-12-05T21:53:41.672Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 4,
+        "observedAt": "2026-12-05T21:53:42.684Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 5,
+        "observedAt": "2026-12-05T21:53:43.692Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 6,
+        "observedAt": "2026-12-05T21:53:44.703Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 7,
+        "observedAt": "2026-12-05T21:53:45.721Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 8,
+        "observedAt": "2026-12-05T21:53:46.740Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 9,
+        "observedAt": "2026-12-05T21:53:47.756Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 10,
+        "observedAt": "2026-12-05T21:53:48.768Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 11,
+        "observedAt": "2026-12-05T21:53:49.788Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 12,
+        "observedAt": "2026-12-05T21:53:50.797Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      }
+    ]
+  },
+  "image": "sha256:325dd2604f687f649177cd690513f71bbd2d047fd2fc776dc6d4614f9a5b990b"
+}
