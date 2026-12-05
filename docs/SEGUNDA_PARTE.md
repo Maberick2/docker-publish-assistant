@@ -8,7 +8,7 @@ Proyecto de automatización · Docker Login Action
 **Profesor:** Elizondo Luna Francisco Javier  
 **Fecha de implementación:** diciembre de 2026
 
-Este archivo es el texto base del reporte. Los resultados comprobados se identifican en el inventario de evidencias. Las capturas externas señaladas como pendientes no representan ejecuciones realizadas.
+Este archivo explica la implementación y distingue los resultados locales y remotos de la llamada real a Gemini, que permanece pendiente por falta de acceso al proveedor. Los registros saneados se conservan en evidence/local y evidence/remote.
 
 ## Índice
 
@@ -54,7 +54,7 @@ flowchart LR
 
 CI no utiliza el token de Docker Hub para publicar. En CD, construir y comprobar la imagen ocurre antes de la autenticación. Después del login, Docker publica el mismo objeto local. El segundo job recupera la imagen pública mediante su digest y utiliza Compose para iniciar la aplicación.
 
-**Capturas externas pendientes:** ejecución CI, ejecución CD, gate sobre el mismo commit y pasos de publicación. Añadir sus enlaces y conservar los artefactos originales.
+La [ejecución CI](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574179835) y la [ejecución CD](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574240784) terminaron correctamente sobre la revisión registrada en evidence/remote/provenance.json. El gate y el informe remoto se conservan como JSON.
 
 ## 3. Proceso de desarrollo
 
@@ -106,7 +106,7 @@ Los casos deben cubrir entrada completa, datos ausentes, archivos existentes, co
 
 Git aporta el historial local. El requisito de pull, push y pull request se demuestra en el repositorio remoto, con sus revisiones y sus registros. No se considera cumplido únicamente por incluir los comandos en este documento.
 
-**Capturas externas pendientes:** push de la revisión, pull request y ejecución de sus comprobaciones. **Capturas locales:** comando de pruebas y resumen vinculado al archivo de resultados original.
+La revisión publicada se identifica en el repositorio y en los registros de CI/CD. La primera ejecución local consolidada aprobó 56 pruebas. El flujo de documentación y evidencias se revisa mediante un pull request propio, enlazado al cerrar esa revisión.
 
 ## 5. Imagen automatizada y registro
 
@@ -116,7 +116,7 @@ Docker Login Action inicia sesión utilizando los secretos del contexto de publi
 
 La etiqueta relaciona la imagen con la revisión de origen. El digest remoto permite referirse al contenido publicado al recuperarlo en otro trabajo. Los valores concretos de etiqueta, identidad local y digest se añaden después de observarlos; no se inventan para completar el texto.
 
-**Evidencia externa pendiente:** URL del repositorio de imagen, etiqueta de commit, digest y registro de push. El repositorio debe permitir la lectura pública necesaria para el job de recuperación, o sería preciso ampliar la autenticación del consumidor.
+La [imagen publicada](https://hub.docker.com/r/makalister2/docker-publish-assistant-demo) quedó identificada por el digest registrado en evidence/remote/published-image.txt. El segundo job pudo recuperarla públicamente sin heredar las credenciales del job de publicación.
 
 ## 6. Ejecución desde el repositorio
 
@@ -142,7 +142,7 @@ La organización usa tareas pequeñas con criterios de aceptación. Una propuest
 
 ## 9. Resultados y limitaciones
 
-El inventario `EVIDENCIAS.md` contiene el estado real de cada comprobación. Esta sección se consolida con sus resultados al cerrar las ejecuciones. El código disponible no se presenta como evidencia de una operación remota que todavía no se ha realizado.
+El inventario `EVIDENCIAS.md` contiene el estado real de cada comprobación. La ejecución local consolidada aprobó 56 pruebas y las ejecuciones remotas CI y CD terminaron correctamente. El segundo job de CD recuperó la imagen por digest y registró doce observaciones favorables. El código disponible no se presenta como evidencia de una operación remota que todavía no se ha realizado.
 
 Las fronteras de la demostración son una aplicación Node.js sencilla, una plataforma de imagen, un destino de publicación y un entorno de ejecución temporal. La disponibilidad del proveedor de IA, del motor Docker, de GitHub y del registro debe comprobarse en cada integración.
 

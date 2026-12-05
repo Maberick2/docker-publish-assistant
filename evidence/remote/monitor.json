@@ -1,0 +1,95 @@
+{
+  "url": "http://127.0.0.1:18080/salud",
+  "expected": 12,
+  "observed": 12,
+  "favorable": 12,
+  "missing": 0,
+  "critical": false,
+  "passed": true,
+  "samples": [
+    {
+      "index": 1,
+      "observedAt": "2026-12-05T21:59:55.145Z",
+      "durationMs": 95,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 2,
+      "observedAt": "2026-12-05T21:59:56.241Z",
+      "durationMs": 3,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 3,
+      "observedAt": "2026-12-05T21:59:57.244Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 4,
+      "observedAt": "2026-12-05T21:59:58.245Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 5,
+      "observedAt": "2026-12-05T21:59:59.246Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 6,
+      "observedAt": "2026-12-05T22:00:00.249Z",
+      "durationMs": 1,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 7,
+      "observedAt": "2026-12-05T22:00:01.250Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 8,
+      "observedAt": "2026-12-05T22:00:02.252Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 9,
+      "observedAt": "2026-12-05T22:00:03.255Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 10,
+      "observedAt": "2026-12-05T22:00:04.258Z",
+      "durationMs": 1,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 11,
+      "observedAt": "2026-12-05T22:00:05.260Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    },
+    {
+      "index": 12,
+      "observedAt": "2026-12-05T22:00:06.262Z",
+      "durationMs": 2,
+      "status": "ok",
+      "httpStatus": 200
+    }
+  ]
+}
