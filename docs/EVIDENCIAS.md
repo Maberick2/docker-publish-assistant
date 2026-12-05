@@ -10,10 +10,10 @@ Este inventario separa código disponible, pruebas con respuestas controladas e 
 | E04 - Aplicación de cambios | Diferencias, autorización, originales y comprobación de conflictos. | C01 preparó cinco archivos offline y su aplicación se comprobó con Docker; `evidence/local/c01-runtime.json`. |
 | E05 - Imagen local | Build, identidad local, respuesta HTTP y logs. | Build local y respuesta HTTP 200 comprobados; identidad en `evidence/local/local-integration.json`. |
 | E06 - Supervisión local | Doce muestras, tiempos y estados; prueba del aviso crítico. | Doce de doce muestras favorables, sin ausencias; informe local y casos unitarios de clasificación. |
-| E07 - CI remoto | URL del workflow `CI`, commit, jobs y artefactos. | Requiere repositorio y ejecución en GitHub. |
-| E08 - CD remoto | URL del workflow `CD`, resultado del gate y referencia del CI aceptado. | Requiere CI de la misma revisión. |
-| E09 - Publicación | Destino Docker Hub, etiqueta de commit y digest real. | Requiere credenciales y publicación autorizada. |
-| E10 - Recuperación | Otro job, imagen por digest, Compose, respuesta y cierre. | Requiere E09 y acceso público de lectura. |
+| E07 - CI remoto | URL del workflow `CI`, commit, jobs y artefactos. | CI remota aprobada: ejecución 47574179835; commit en `evidence/remote/provenance.json`. |
+| E08 - CD remoto | URL del workflow `CD`, resultado del gate y referencia del CI aceptado. | CD remota aprobada: ejecución 47574240784; gate conservado en `evidence/remote/ci-gate.json`. |
+| E09 - Publicación | Destino Docker Hub, etiqueta de commit y digest real. | Publicación en Docker Hub comprobada; referencia y digest en `evidence/remote/published-image.txt`. |
+| E10 - Recuperación | Otro job, imagen por digest, Compose, respuesta y cierre. | Segundo job recuperó por digest y obtuvo doce respuestas favorables; `evidence/remote/monitor.json`. |
 | E11 - Mantenimiento | Incidencia real, prueba que la revela, cambio y regresión. | Dos entradas ficticias pasaron de lectura permitida a bloqueo esperado; `maintenance-before.json` y `maintenance-after.json`. |
 
 ## Capturas necesarias para el reporte

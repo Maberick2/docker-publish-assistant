@@ -122,3 +122,11 @@ La dirección local del runner sirve durante la prueba. No queda un sitio públi
 Los resultados deben leerse en el inventario de evidencias. La existencia de estos archivos no demuestra una ejecución remota ni una publicación en Docker Hub.
 
 En la primera comprobación local registrada se aprobaron 56 pruebas de Vitest. También se ejecutó el ejemplo en Docker y se obtuvieron doce observaciones favorables. Los archivos saneados se conservan en `evidence/local/`; la integración con Gemini real permanece pendiente hasta configurar una clave y un modelo disponibles. Las pruebas del transporte simulado se identifican como `mocked-provider` y la práctica determinista como `offline`.
+
+## Ejecuciones remotas comprobadas
+
+- [CI aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574179835).
+- [CD aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574240784), con publicación y recuperación por digest en un runner distinto.
+- [Imagen en Docker Hub](https://hub.docker.com/r/makalister2/docker-publish-assistant-demo).
+
+La revisión de código comprobada y su digest se conservan en `evidence/remote/provenance.json`. El job de recuperación registró doce respuestas favorables. Estos enlaces corresponden a esa revisión; un commit posterior necesita sus propias comprobaciones. La llamada real a Gemini sigue pendiente por falta de una clave y modelo configurados.
