@@ -164,3 +164,10 @@ Docker Login Action conserva una función concreta dentro del recorrido: autenti
 - Reporte de análisis del proyecto Docker Login Action, primera parte del mismo equipo. Se utiliza para contrastar alcance y criterios, no como prueba de ejecución.
 
 Los reportes de otros equipos se consultaron únicamente como ejemplos de organización y explicación de evidencias. Sus capturas, cifras y ejecuciones no acreditan este proyecto.
+
+
+## Verificación real de Gemini
+
+Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
+
+La suite actual tiene 91 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.

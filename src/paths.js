@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 export const allowedOutputs = new Set(['Dockerfile', '.dockerignore', 'compose.yaml', '.github/workflows/ci.yml', '.github/workflows/cd.yml']);
 export const sha256 = text => createHash('sha256').update(text).digest('hex');
 const denied = /^(?:\.env(?:\..*)?|\.git|node_modules|\.docker-assistant|coverage|artifacts|test-results|id_rsa|id_ed25519|credentials(?:\..*)?)$/i;
-const secretText = /-----BEGIN [\w ]*PRIVATE KEY-----|\bAIza[\w-]{20,}|\bgh[pousr]_[\w]{20,}|\bgithub_pat_[\w]{20,}|\bdckr_pat_[\w-]{10,}|\bBearer\s+[\w.-]{16,}|(?:api[_-]?key|access[_-]?token|password|client[_-]?secret|token)["']?\s*[:=]\s*["'][^"'$\n]{8,}["']/i;
+const secretText = /-----BEGIN [\w ]*PRIVATE KEY-----|\bAQ\.[\w-]{30,}|\bAIza[\w-]{20,}|\bgh[pousr]_[\w]{20,}|\bgithub_pat_[\w]{20,}|\bdckr_pat_[\w-]{10,}|\bBearer\s+[\w.-]{16,}|(?:api[_-]?key|access[_-]?token|password|client[_-]?secret|token)["']?\s*[:=]\s*["'][^"'$\n]{8,}["']/i;
 export const containsSensitive = text => secretText.test(text);
 export function relativePath(name, { output = false } = {}) {
   if (typeof name !== 'string' || !name || name.includes('\\') || name.includes('\0') || path.posix.isAbsolute(name) || /^[A-Za-z]:/.test(name)) throw new Error('Ruta inválida');

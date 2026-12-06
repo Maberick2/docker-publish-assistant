@@ -176,3 +176,9 @@ describe('bucle real de herramientas con transporte simulado', () => {
     expect(result).toContain('pendiente'); expect(body.input).not.toContain('private-value'); expect(body.input).not.toContain('another-private');
   });
 });
+
+
+test('bloquea claves de autorización Gemini en texto sin etiqueta', async () => {
+  await fs.writeFile(path.join(folder, 'notes.md'), 'AQ.' + 'synthetic_not_a_real_credential_'.repeat(2));
+  await expect(readSafe(folder, 'notes.md')).rejects.toThrow('credencial');
+});

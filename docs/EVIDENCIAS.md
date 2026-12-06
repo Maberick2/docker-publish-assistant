@@ -4,9 +4,9 @@ Este inventario separa código disponible, pruebas con respuestas controladas e 
 
 | Evidencia | Qué debe conservarse | Estado inicial de esta implementación |
 | --- | --- | --- |
-| E01 - Pruebas locales | Comando, revisión y reporte de casos aprobados/fallidos. | Comprobación final: 88/88 aprobadas; la primera ejecución histórica tuvo 56/56; `evidence/local/unit-test-summary.json`. |
+| E01 - Pruebas locales | Comando, revisión y reporte de casos aprobados/fallidos. | Comprobación actual: 91/91 aprobadas; la primera ejecución histórica tuvo 56/56; `evidence/local/unit-test-summary.json`. |
 | E02 - Propuesta offline | Carpeta de ejemplo, proveedor `offline`, preguntas y archivos propuestos. | Referencia determinista; nunca se contará como llamada real de IA. |
-| E03 - Agente Gemini | Modelo configurado, fecha, contexto permitido, herramientas solicitadas y propuesta validada. | Requiere credencial y ejecución contra el proveedor. |
+| E03 - Agente Gemini | Modelo configurado, fecha, contexto permitido, herramientas solicitadas y propuesta validada. | Dos escenarios aprobados contra Gemini real; registros en evidence/live/. |
 | E04 - Aplicación de cambios | Diferencias, autorización, originales y comprobación de conflictos. | C01 preparó cinco archivos offline y su aplicación se comprobó con Docker; `evidence/local/c01-runtime.json`. |
 | E05 - Imagen local | Build, identidad local, respuesta HTTP y logs. | Build local y respuesta HTTP 200 comprobados; identidad en `evidence/local/local-integration.json`. |
 | E06 - Supervisión local | Doce muestras, tiempos y estados; prueba del aviso crítico. | Doce de doce muestras favorables, sin ausencias; informe local y casos unitarios de clasificación. |
@@ -44,3 +44,10 @@ Cada pie de imagen debe indicar qué muestra, de qué revisión procede y qué p
 ## Reproducción final del 6 de diciembre
 
 La clonación limpia de la revisión corregida aprobó 88 pruebas y la integración real del contexto Docker. Se descargó la imagen publicada por su digest y se obtuvieron doce respuestas favorables con Compose. El registro está en `evidence/local/clone-final-proof.json`. Los archivos iniciales se conservan como evidencia histórica, mientras `evidence/remote/latest/` identifica la entrega final.
+
+
+## Verificación real de Gemini
+
+Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
+
+La suite actual tiene 91 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.

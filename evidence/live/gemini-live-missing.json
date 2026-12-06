@@ -1,0 +1,37 @@
+{
+  "model": "gemini-4-hydrogen",
+  "provider": "gemini",
+  "executionMode": "live-provider",
+  "status": "ready",
+  "questions": [
+    {
+      "field": "port",
+      "answer": 3000
+    }
+  ],
+  "audit": [
+    {
+      "tool": "read_file",
+      "path": "package.json",
+      "accepted": true
+    },
+    {
+      "tool": "read_file",
+      "path": "server.js",
+      "accepted": true
+    },
+    {
+      "tool": "ask_user",
+      "accepted": true
+    },
+    {
+      "tool": "propose_files",
+      "accepted": true
+    }
+  ],
+  "facts": {
+    "startCommand": "npm start",
+    "port": 3000,
+    "healthPath": "/salud"
+  }
+}

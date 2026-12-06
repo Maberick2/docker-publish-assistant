@@ -1,39 +1,38 @@
 {
-  "total": 88,
-  "passed": 88,
+  "total": 91,
+  "passed": 91,
   "failed": 0,
-  "source": "vitest-results.json",
   "cases": [
     {
-      "name": "preparación y confirmación prepara cinco archivos sin escribirlos ni afirmar que Docker pasó",
+      "name": "preparaciÃ³n y confirmaciÃ³n prepara cinco archivos sin escribirlos ni afirmar que Docker pasÃ³",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación no aplica sin autorización y aplica con autorización explícita",
+      "name": "preparaciÃ³n y confirmaciÃ³n no aplica sin autorizaciÃ³n y aplica con autorizaciÃ³n explÃ­cita",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación conserva respaldo de archivo existente al reemplazarlo",
+      "name": "preparaciÃ³n y confirmaciÃ³n conserva respaldo de archivo existente al reemplazarlo",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación rechaza una edición del destino posterior al análisis sin tocarla",
+      "name": "preparaciÃ³n y confirmaciÃ³n rechaza una ediciÃ³n del destino posterior al anÃ¡lisis sin tocarla",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación rechaza entradas que cambiaron después del análisis",
+      "name": "preparaciÃ³n y confirmaciÃ³n rechaza entradas que cambiaron despuÃ©s del anÃ¡lisis",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación comprueba de nuevo después de mostrar la aprobación",
+      "name": "preparaciÃ³n y confirmaciÃ³n comprueba de nuevo despuÃ©s de mostrar la aprobaciÃ³n",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación guarda una propuesta inspeccionable",
+      "name": "preparaciÃ³n y confirmaciÃ³n guarda una propuesta inspeccionable",
       "status": "passed"
     },
     {
-      "name": "preparación y confirmación revierte archivos escritos si una operación posterior falla",
+      "name": "preparaciÃ³n y confirmaciÃ³n revierte archivos escritos si una operaciÃ³n posterior falla",
       "status": "passed"
     },
     {
@@ -45,7 +44,7 @@
       "status": "passed"
     },
     {
-      "name": "datos faltantes y alcance señala falta de script de inicio",
+      "name": "datos faltantes y alcance seÃ±ala falta de script de inicio",
       "status": "passed"
     },
     {
@@ -57,55 +56,55 @@
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea ../secret.txt",
+      "name": "lÃ­mites de lectura y escritura bloquea ../secret.txt",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea /etc/passwd",
+      "name": "lÃ­mites de lectura y escritura bloquea /etc/passwd",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea C:/secret.txt",
+      "name": "lÃ­mites de lectura y escritura bloquea C:/secret.txt",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea .env",
+      "name": "lÃ­mites de lectura y escritura bloquea .env",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea node_modules/lib/index.js",
+      "name": "lÃ­mites de lectura y escritura bloquea node_modules/lib/index.js",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea .git/config",
+      "name": "lÃ­mites de lectura y escritura bloquea .git/config",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea id_rsa",
+      "name": "lÃ­mites de lectura y escritura bloquea id_rsa",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea private.key",
+      "name": "lÃ­mites de lectura y escritura bloquea private.key",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura bloquea a/../../x",
+      "name": "lÃ­mites de lectura y escritura bloquea a/../../x",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura no inventaría archivos ocultos o secretos",
+      "name": "lÃ­mites de lectura y escritura no inventarÃ­a archivos ocultos o secretos",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura rechaza enlaces simbólicos en lectura y en padres de salida",
+      "name": "lÃ­mites de lectura y escritura rechaza enlaces simbÃ³licos en lectura y en padres de salida",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura rechaza propuestas con archivos o contenido arbitrario",
+      "name": "lÃ­mites de lectura y escritura rechaza propuestas con archivos o contenido arbitrario",
       "status": "passed"
     },
     {
-      "name": "límites de lectura y escritura rechaza propuestas preparadas para otra carpeta",
+      "name": "lÃ­mites de lectura y escritura rechaza propuestas preparadas para otra carpeta",
       "status": "passed"
     },
     {
@@ -126,6 +125,10 @@
     },
     {
       "name": "bucle real de herramientas con transporte simulado explica un informe depurando credenciales",
+      "status": "passed"
+    },
+    {
+      "name": "bloquea claves de autorizaciÃ³n Gemini en texto sin etiqueta",
       "status": "passed"
     },
     {
@@ -254,6 +257,14 @@
     },
     {
       "name": "generated and example Docker contexts use the same recursive policy",
+      "status": "passed"
+    },
+    {
+      "name": "accepts a structured explanation without executing the presentation tool",
+      "status": "passed"
+    },
+    {
+      "name": "rejects malformed or sensitive model explanations",
       "status": "passed"
     },
     {
