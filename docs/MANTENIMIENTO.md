@@ -28,6 +28,14 @@ La reproducción utilizó datos ficticios. El registro conserva el nombre del ca
 
 Después de la corrección, los dos casos terminaron `blocked` y sus verificaciones se aprobaron. La ejecución inicial consolidada de Vitest también terminó con 56/56 casos aprobados. Los informes anteriores y posteriores se conservan sin sobrescribir el resultado que reveló el problema.
 
+## M05: archivos sensibles dentro del contexto de Docker
+
+La política de lectura del agente y el contexto de construcción son barreras distintas. Una prueba con archivos ficticios mostró que `credentials.json`, `id_rsa` y `nested/.env` podían terminar dentro de la imagen creada con `COPY . .`, aunque no se enviaran al modelo.
+
+Se añadieron exclusiones recursivas para nombres conocidos de credenciales, claves, configuraciones privadas y resultados. La propuesta del asistente y el ejemplo utilizan la misma política. Después de regenerar los archivos y construir otra imagen, los tres archivos ficticios quedaron ausentes. Los resultados antes y después están en `evidence/local/context-before.json` y `context-after.json`.
+
+La regresión incluye 32 casos de nombres excluidos o conservados, además de una comprobación con Docker real. La suite completa pasó de 56 a 88 casos. Esta política de nombres no detecta todos los secretos posibles: el usuario debe revisar los archivos y el contexto antes de publicar una aplicación.
+
 ## Rutina de revisión
 
 - Para cambiar una plantilla: probar datos completos, datos ausentes, archivos existentes y coherencia entre archivos.

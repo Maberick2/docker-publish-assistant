@@ -41,6 +41,8 @@ npm test
 npm run check
 ```
 
+Con Docker iniciado, `npm run test:docker` comprueba dentro de una imagen real que tres archivos ficticios sensibles queden excluidos y que los archivos de la aplicación permanezcan presentes. Esta comprobación también se ejecuta en CI. Las exclusiones cubren nombres conocidos; revisa siempre el contexto antes de publicar.
+
 Los casos con respuestas simuladas comprueban el programa sin llamar al proveedor. Una prueba simulada aprobada no acredita que una petición real a Gemini haya funcionado.
 
 ## Dos modos que conviene distinguir

@@ -13,7 +13,8 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "node --check src/cli.js && node --check src/core.js && node --check src/gemini.js && node --check src/paths.js && node --check src/templates.js",
+    "test:docker": "node scripts/check-context.js",
+    "check": "node --check src/cli.js && node --check src/core.js && node --check src/gemini.js && node --check src/paths.js && node --check src/templates.js && node --check scripts/check-context.js",
     "start": "node src/cli.js"
   },
   "devDependencies": {

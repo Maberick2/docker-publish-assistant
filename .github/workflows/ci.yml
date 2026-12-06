@@ -29,6 +29,8 @@ jobs:
           npm ci --ignore-scripts
           npm run check
           npm test 2>&1 | tee evidence/unit-tests.txt
+      - name: Comprobar exclusión de canarios en una imagen real
+        run: node scripts/check-context.js
       - name: Probar la aplicación HTTP de ejemplo
         run: npm test --prefix examples/node-http
       - name: Construir candidato sin publicar
