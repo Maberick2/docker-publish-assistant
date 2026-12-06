@@ -5,7 +5,7 @@
   "server.test.js": "08448b4f205fc902a55f4792d93ad7c5edcd46714ecc46f9493f39a468be129b",
   "Dockerfile": "0b2bd76365c8f6742a65b3cc2ca6be056d4d519344ecf7b6c1a1f22a0d0b438e",
   ".dockerignore": "5c6481cf509e69f989db37785a3f32d0364526cc72106eb81e57607fcce0d210",
-  "compose.yaml": "f286c311a438fa288112cb3bff04c13e9cee84145c10565693e44eba14b70621",
-  ".github/workflows/ci.yml": "6da4a1e400f1481c8fc4d97b7d7940805f98a24ecb92ee46ff92d9f06a3edfdb",
-  ".github/workflows/cd.yml": "047a55145c18e23400890c43bc3cf388a8d3d3f6f3a752437c84340608427ecc"
+  "compose.yaml": "639dc866a94bf420907d80e359834a0a34d8d4e81b6646978f7c2fff6b324e30",
+  ".github/workflows/ci.yml": "c16769c0d77780ee7ee4d891cbfbc51042db64edb73dbd439fe5569605f829a6",
+  ".github/workflows/cd.yml": "3433ab80ea88e90f5b4ae2bfdbcd4572fb689f7bcba4e305f9c984d60a14d035"
 }
