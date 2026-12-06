@@ -1,0 +1,131 @@
+{
+  "observedAt": "2026-12-06T23:19:37.661Z",
+  "analysisSource": "archived-live-provider",
+  "model": "gemini-4-hydrogen",
+  "stage": "running",
+  "imageId": "sha256:14f05782504ab9879f3a6ff14d39b6c9f1f87866a368dc119a14ab5e7d264851",
+  "audit": [
+    {
+      "tool": "read_file",
+      "path": "package.json",
+      "accepted": true
+    },
+    {
+      "tool": "read_file",
+      "path": "server.js",
+      "accepted": true
+    },
+    {
+      "tool": "read_file",
+      "path": "server.test.js",
+      "accepted": true
+    },
+    {
+      "tool": "propose_files",
+      "accepted": true
+    }
+  ],
+  "result": {
+    "smoke": {
+      "passed": true,
+      "attempt": 3,
+      "status": 200
+    },
+    "monitor": {
+      "url": "http://127.0.0.1:45180/salud",
+      "expected": 12,
+      "observed": 12,
+      "favorable": 12,
+      "missing": 0,
+      "critical": false,
+      "passed": true,
+      "samples": [
+        {
+          "index": 1,
+          "observedAt": "2026-12-06T23:18:24.556Z",
+          "durationMs": 8,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 2,
+          "observedAt": "2026-12-06T23:18:25.574Z",
+          "durationMs": 6,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 3,
+          "observedAt": "2026-12-06T23:18:26.588Z",
+          "durationMs": 6,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 4,
+          "observedAt": "2026-12-06T23:18:27.604Z",
+          "durationMs": 6,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 5,
+          "observedAt": "2026-12-06T23:18:28.614Z",
+          "durationMs": 8,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 6,
+          "observedAt": "2026-12-06T23:18:29.623Z",
+          "durationMs": 6,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 7,
+          "observedAt": "2026-12-06T23:18:30.637Z",
+          "durationMs": 6,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 8,
+          "observedAt": "2026-12-06T23:18:31.645Z",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 9,
+          "observedAt": "2026-12-06T23:18:32.657Z",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 10,
+          "observedAt": "2026-12-06T23:18:33.676Z",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 11,
+          "observedAt": "2026-12-06T23:18:34.695Z",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 200
+        },
+        {
+          "index": 12,
+          "observedAt": "2026-12-06T23:18:35.711Z",
+          "durationMs": 7,
+          "status": "ok",
+          "httpStatus": 200
+        }
+      ]
+    }
+  },
+  "scope": "La propuesta proviene de la ejecución anterior de Gemini. Construcción y ejecución reales repetidas ahora; sin nueva llamada IA."
+}
