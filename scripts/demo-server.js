@@ -27,8 +27,10 @@ export async function createDemo({ root = resolve(dirname(fileURLToPath(import.m
   const compose = args => docker(['compose', '-p', project, '-f', join(folder, 'compose.yaml'), ...args]);
   async function action(name, body) {
     if (name === 'prepare') {
-      if (folder) throw new Error('La aplicación de esta sesión ya existe.');
+      if (folder && state.stage !== 'stopped') throw new Error('Detén la aplicación antes de preparar otra prueba.');
       folder = await mkdtemp(join(base, 'app-'));
+      proposal = undefined;
+      state.files = []; state.audit = []; state.provider = null; state.result = null; state.imageId = null; state.appUrl = null;
       for (const f of ['package.json', 'package-lock.json', 'server.js', 'server.test.js']) await copyFile(join(root, 'examples/node-http', f), join(folder, f));
       state.stage = 'prepared'; state.sourceFiles = ['package.json', 'package-lock.json', 'server.js', 'server.test.js'];
       record('Aplicación de prueba creada con cuatro archivos y sin configuración Docker.');

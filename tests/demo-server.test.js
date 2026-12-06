@@ -59,6 +59,13 @@ test('local demonstration rejects unauthorised mutations and applies only in ord
     expect(demo.state.provider).toBe('archived-live-provider');
     expect(demo.state.stage).toBe('applied');
     expect(demo.state.files).toHaveLength(5);
+    // Once a run has stopped, another fixture can be prepared without stale results.
+    demo.state.stage = 'stopped';
+    await post('prepare', { 'x-demo-token': demo.token }); await settled();
+    expect(demo.state.stage).toBe('prepared');
+    expect(demo.state.files).toEqual([]);
+    expect(demo.state.result).toBeNull();
+    expect(await readdir(join(root, '.demo'))).toHaveLength(2);
   } finally {
     await new Promise(r => demo.server.close(r));
     await rm(root, { recursive: true, force: true });
