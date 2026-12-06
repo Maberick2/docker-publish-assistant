@@ -1,9 +1,8 @@
 {
-  "numTotalTests": 56,
-  "numPassedTests": 56,
-  "numFailedTests": 0,
-  "numPendingTests": 0,
-  "success": true,
+  "total": 88,
+  "passed": 88,
+  "failed": 0,
+  "source": "vitest-results.json",
   "cases": [
     {
       "name": "preparación y confirmación prepara cinco archivos sin escribirlos ni afirmar que Docker pasó",
@@ -127,6 +126,134 @@
     },
     {
       "name": "bucle real de herramientas con transporte simulado explica un informe depurando credenciales",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file .env",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/.env",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/private/.env.production",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file .npmrc",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file deploy/private/.npmrc",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file local/.netrc",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file secrets.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file deploy/secrets.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/credentials.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file credentials.ini",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/id_rsa",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/deep/id_ed25519",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/signing.pem",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/deep/signing.key",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file certs/client.pfx",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/store.p12",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/store.jks",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/service-account-prod.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/app-service-account-key.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file keys/project-adminsdk-123.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file .aws/credentials",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/.ssh/config",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file config/secrets/application.json",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file nested/node_modules/package/index.js",
+      "status": "passed"
+    },
+    {
+      "name": "excludes known sensitive/build-only file nested/.docker-assistant/proposal.json",
+      "status": "passed"
+    },
+    {
+      "name": "preserves legitimate application input package.json",
+      "status": "passed"
+    },
+    {
+      "name": "preserves legitimate application input package-lock.json",
+      "status": "passed"
+    },
+    {
+      "name": "preserves legitimate application input server.js",
+      "status": "passed"
+    },
+    {
+      "name": "preserves legitimate application input src/routes.js",
+      "status": "passed"
+    },
+    {
+      "name": "preserves legitimate application input config/settings.json",
+      "status": "passed"
+    },
+    {
+      "name": "preserves legitimate application input README.md",
+      "status": "passed"
+    },
+    {
+      "name": "generated and example Docker contexts use the same recursive policy",
       "status": "passed"
     },
     {
