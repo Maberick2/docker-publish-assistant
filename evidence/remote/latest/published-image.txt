@@ -1,0 +1,1 @@
+makalister2/docker-publish-assistant-demo@sha256:644c3a6e6f673627beb6048b00121d461b227688e9c2f8dc2f764a81b185d60c

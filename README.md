@@ -123,12 +123,14 @@ La dirección local del runner sirve durante la prueba. No queda un sitio públi
 
 Los resultados deben leerse en el inventario de evidencias. La existencia de estos archivos no demuestra una ejecución remota ni una publicación en Docker Hub.
 
-En la primera comprobación local registrada se aprobaron 56 pruebas de Vitest. También se ejecutó el ejemplo en Docker y se obtuvieron doce observaciones favorables. Los archivos saneados se conservan en `evidence/local/`; la integración con Gemini real permanece pendiente hasta configurar una clave y un modelo disponibles. Las pruebas del transporte simulado se identifican como `mocked-provider` y la práctica determinista como `offline`.
+La comprobación final aprobó 88 pruebas de Vitest. La primera ejecución histórica había aprobado 56, antes de ampliar los casos de exclusión del contexto Docker. También se ejecutó el ejemplo en Docker y se obtuvieron doce observaciones favorables. Los archivos saneados se conservan en `evidence/local/`; la integración con Gemini real permanece pendiente hasta configurar una clave y un modelo disponibles. Las pruebas del transporte simulado se identifican como `mocked-provider` y la práctica determinista como `offline`.
 
 ## Ejecuciones remotas comprobadas
 
-- [CI aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574179835).
-- [CD aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574240784), con publicación y recuperación por digest en un runner distinto.
+- [CI aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674214741).
+- [CD aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674363591), con publicación y recuperación por digest en un runner distinto.
 - [Imagen en Docker Hub](https://hub.docker.com/r/makalister2/docker-publish-assistant-demo).
 
-La revisión de código comprobada y su digest se conservan en `evidence/remote/provenance.json`. El job de recuperación registró doce respuestas favorables. Estos enlaces corresponden a esa revisión; un commit posterior necesita sus propias comprobaciones. La llamada real a Gemini sigue pendiente por falta de una clave y modelo configurados.
+La revisión de código comprobada y su digest se conservan en `evidence/remote/latest/provenance.json`. El job de recuperación registró doce respuestas favorables. Estos enlaces corresponden a esa revisión; un commit posterior necesita sus propias comprobaciones. La llamada real a Gemini sigue pendiente por falta de una clave y modelo configurados.
+
+La última revisión de código comprobada es `e8671de98208364e59aaa370022f21ee2f9a25f1`. Se reprodujo desde una clonación limpia: instalación, 88 pruebas, comprobación real de aislamiento del contexto Docker y ejecución de la imagen publicada con doce respuestas favorables. El caso M05 y la regresión se revisaron en el [pull request de corrección](https://github.com/Maberick2/docker-publish-assistant/pull/2).

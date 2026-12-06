@@ -1,0 +1,111 @@
+{
+  "source": "fresh-git-clone",
+  "repository": "https://github.com/Maberick2/docker-publish-assistant",
+  "commit": "e8671de98208364e59aaa370022f21ee2f9a25f1",
+  "image": "makalister2/docker-publish-assistant-demo@sha256:644c3a6e6f673627beb6048b00121d461b227688e9c2f8dc2f764a81b185d60c",
+  "tests": {
+    "total": 88,
+    "passed": 88,
+    "failed": 0
+  },
+  "smoke": {
+    "passed": true,
+    "attempt": 3,
+    "status": 200
+  },
+  "monitor": {
+    "url": "http://127.0.0.1:18082/salud",
+    "expected": 12,
+    "observed": 12,
+    "favorable": 12,
+    "missing": 0,
+    "critical": false,
+    "passed": true,
+    "samples": [
+      {
+        "index": 1,
+        "observedAt": "2026-12-06T16:41:51.799Z",
+        "durationMs": 23,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 2,
+        "observedAt": "2026-12-06T16:41:52.825Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 3,
+        "observedAt": "2026-12-06T16:41:53.843Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 4,
+        "observedAt": "2026-12-06T16:41:54.851Z",
+        "durationMs": 3,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 5,
+        "observedAt": "2026-12-06T16:41:55.856Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 6,
+        "observedAt": "2026-12-06T16:41:56.876Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 7,
+        "observedAt": "2026-12-06T16:41:57.895Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 8,
+        "observedAt": "2026-12-06T16:41:58.906Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 9,
+        "observedAt": "2026-12-06T16:41:59.924Z",
+        "durationMs": 8,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 10,
+        "observedAt": "2026-12-06T16:42:00.948Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 11,
+        "observedAt": "2026-12-06T16:42:01.959Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 12,
+        "observedAt": "2026-12-06T16:42:02.968Z",
+        "durationMs": 3,
+        "status": "ok",
+        "httpStatus": 200
+      }
+    ]
+  }
+}

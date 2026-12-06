@@ -1,0 +1,170 @@
+{
+  "repositoryUrl": "https://github.com/Maberick2/docker-publish-assistant",
+  "commit": "e8671de98208364e59aaa370022f21ee2f9a25f1",
+  "ci": {
+    "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674214741",
+    "status": "success"
+  },
+  "cd": {
+    "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674363591",
+    "status": "success"
+  },
+  "image": {
+    "url": "https://hub.docker.com/r/makalister2/docker-publish-assistant-demo",
+    "reference": "makalister2/docker-publish-assistant-demo@sha256:644c3a6e6f673627beb6048b00121d461b227688e9c2f8dc2f764a81b185d60c",
+    "digest": "sha256:644c3a6e6f673627beb6048b00121d461b227688e9c2f8dc2f764a81b185d60c"
+  },
+  "tests": {
+    "total": 88,
+    "passed": 88,
+    "failed": 0
+  },
+  "gemini": {
+    "status": "live-pending-user-key",
+    "model": null
+  },
+  "maintenance": {
+    "before": "2 casos ficticios permitidos indebidamente",
+    "after": "2 casos bloqueados tras corrección; regresiones incluidas"
+  },
+  "notes": [
+    "Modo offline no se presenta como IA real.",
+    "Imagen de ejemplo Node HTTP; ejecución temporal, sin alojamiento permanente.",
+    "C01: cinco archivos generados y comprobación Docker+Compose real con doce respuestas favorables."
+  ],
+  "remoteMonitor": {
+    "expected": 12,
+    "observed": 12,
+    "favorable": 12,
+    "critical": false,
+    "passed": true
+  },
+  "cloneProof": {
+    "commit": "e8671de98208364e59aaa370022f21ee2f9a25f1",
+    "tests": {
+      "total": 88,
+      "passed": 88,
+      "failed": 0
+    },
+    "observations": 12,
+    "expected": 12,
+    "passed": true
+  },
+  "pullRequestUrl": "https://github.com/Maberick2/docker-publish-assistant/pull/1",
+  "pullRequestCI": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574736450",
+  "documentationCommit": "6808da526d87c986943dc7b47264279f8026f773",
+  "contextIsolation": {
+    "before": [
+      {
+        "file": "credentials.json",
+        "present": true
+      },
+      {
+        "file": "id_rsa",
+        "present": true
+      },
+      {
+        "file": "nested/.env",
+        "present": true
+      }
+    ],
+    "after": [
+      {
+        "file": "credentials.json",
+        "present": false
+      },
+      {
+        "file": "id_rsa",
+        "present": false
+      },
+      {
+        "file": "nested/.env",
+        "present": false
+      }
+    ],
+    "remote": {
+      "schemaVersion": 1,
+      "test": "docker-context-isolation",
+      "observedAt": "2026-12-06T16:38:05.677Z",
+      "provider": "real-docker",
+      "imageTag": "docker-assistant-context-check:d062620f-f6a8-43c1-b9a4-989281f82626",
+      "platform": "linux/amd64",
+      "fictionalCanaries": [
+        "credentials.json",
+        "id_rsa",
+        "nested/.env"
+      ],
+      "requiredFiles": [
+        "package.json",
+        "server.js"
+      ],
+      "passed": true,
+      "scope": "ExclusiÃ³n de tres nombres conocidos en una imagen real; no detecta secretos con nombres arbitrarios.",
+      "inputs": {
+        "credentials.json": true,
+        "id_rsa": true,
+        "nested/.env": true,
+        "package.json": true,
+        "server.js": true
+      },
+      "dockerVersion": "29.4.2",
+      "imageId": "sha256:ac01c6f851a7b5e019b0eddcdaf73b33930a75e212b7162050d9e0c34f7f13ad",
+      "imageContents": {
+        "credentials.json": false,
+        "id_rsa": false,
+        "nested/.env": false,
+        "package.json": true,
+        "server.js": true
+      },
+      "cleanup": {
+        "containerRemovedOrAlreadyAbsent": true,
+        "imageRemoved": true,
+        "fixtureRemoved": true
+      }
+    }
+  },
+  "initialDelivery": {
+    "repositoryUrl": "https://github.com/Maberick2/docker-publish-assistant",
+    "commit": "82f1e3a2275e74111904601d12ee0d1fe655e5cb",
+    "ci": {
+      "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574179835",
+      "status": "success"
+    },
+    "cd": {
+      "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574240784",
+      "status": "success"
+    },
+    "image": {
+      "url": "https://hub.docker.com/r/makalister2/docker-publish-assistant-demo",
+      "reference": "makalister2/docker-publish-assistant-demo@sha256:5f5f56b1e4f87d687602709c0867e10889459d633fad498520f2b80378031dab",
+      "digest": "sha256:5f5f56b1e4f87d687602709c0867e10889459d633fad498520f2b80378031dab"
+    },
+    "tests": {
+      "total": 56,
+      "passed": 56,
+      "failed": 0
+    },
+    "gemini": {
+      "status": "live-pending-user-key",
+      "model": null
+    },
+    "maintenance": {
+      "before": "2 casos ficticios permitidos indebidamente",
+      "after": "2 casos bloqueados tras corrección; regresiones incluidas"
+    },
+    "notes": [
+      "Modo offline no se presenta como IA real.",
+      "Imagen de ejemplo Node HTTP; ejecución temporal, sin alojamiento permanente.",
+      "C01: cinco archivos generados y comprobación Docker+Compose real con doce respuestas favorables."
+    ],
+    "remoteMonitor": {
+      "expected": 12,
+      "observed": 12,
+      "favorable": 12,
+      "critical": false,
+      "passed": true
+    }
+  },
+  "securityPullRequestUrl": "https://github.com/Maberick2/docker-publish-assistant/pull/2",
+  "securityPullRequestCI": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674141587"
+}

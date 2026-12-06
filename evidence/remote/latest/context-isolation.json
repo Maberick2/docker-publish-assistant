@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "test": "docker-context-isolation",
+  "observedAt": "2026-12-06T16:38:05.677Z",
+  "provider": "real-docker",
+  "imageTag": "docker-assistant-context-check:d062620f-f6a8-43c1-b9a4-989281f82626",
+  "platform": "linux/amd64",
+  "fictionalCanaries": [
+    "credentials.json",
+    "id_rsa",
+    "nested/.env"
+  ],
+  "requiredFiles": [
+    "package.json",
+    "server.js"
+  ],
+  "passed": true,
+  "scope": "Exclusión de tres nombres conocidos en una imagen real; no detecta secretos con nombres arbitrarios.",
+  "inputs": {
+    "credentials.json": true,
+    "id_rsa": true,
+    "nested/.env": true,
+    "package.json": true,
+    "server.js": true
+  },
+  "dockerVersion": "29.4.2",
+  "imageId": "sha256:ac01c6f851a7b5e019b0eddcdaf73b33930a75e212b7162050d9e0c34f7f13ad",
+  "imageContents": {
+    "credentials.json": false,
+    "id_rsa": false,
+    "nested/.env": false,
+    "package.json": true,
+    "server.js": true
+  },
+  "cleanup": {
+    "containerRemovedOrAlreadyAbsent": true,
+    "imageRemoved": true,
+    "fixtureRemoved": true
+  }
+}

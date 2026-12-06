@@ -54,7 +54,7 @@ flowchart LR
 
 CI no utiliza el token de Docker Hub para publicar. En CD, construir y comprobar la imagen ocurre antes de la autenticación. Después del login, Docker publica el mismo objeto local. El segundo job recupera la imagen pública mediante su digest y utiliza Compose para iniciar la aplicación.
 
-La [ejecución CI](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574179835) y la [ejecución CD](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47574240784) terminaron correctamente sobre la revisión registrada en evidence/remote/provenance.json. El gate y el informe remoto se conservan como JSON.
+La [ejecución CI](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674214741) y la [ejecución CD](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674363591) terminaron correctamente sobre la revisión registrada en evidence/remote/latest/provenance.json. El gate y el informe remoto se conservan como JSON.
 
 ## 3. Proceso de desarrollo
 
@@ -106,7 +106,7 @@ Los casos deben cubrir entrada completa, datos ausentes, archivos existentes, co
 
 Git aporta el historial local. El requisito de pull, push y pull request se demuestra en el repositorio remoto, con sus revisiones y sus registros. No se considera cumplido únicamente por incluir los comandos en este documento.
 
-La revisión publicada se identifica en el repositorio y en los registros de CI/CD. La primera ejecución local consolidada aprobó 56 pruebas. El flujo de documentación y evidencias se revisa mediante un pull request propio, enlazado al cerrar esa revisión.
+La revisión publicada se identifica en el repositorio y en los registros de CI/CD. La primera ejecución local consolidada aprobó 56 pruebas. La corrección M05 se revisó mediante el [pull request 2](https://github.com/Maberick2/docker-publish-assistant/pull/2), con CI favorable, y se integró antes de la entrega final. La ampliación de regresión terminó con 88 casos aprobados.
 
 ## 5. Imagen automatizada y registro
 
@@ -116,7 +116,7 @@ Docker Login Action inicia sesión utilizando los secretos del contexto de publi
 
 La etiqueta relaciona la imagen con la revisión de origen. El digest remoto permite referirse al contenido publicado al recuperarlo en otro trabajo. Los valores concretos de etiqueta, identidad local y digest se añaden después de observarlos; no se inventan para completar el texto.
 
-La [imagen publicada](https://hub.docker.com/r/makalister2/docker-publish-assistant-demo) quedó identificada por el digest registrado en evidence/remote/published-image.txt. El segundo job pudo recuperarla públicamente sin heredar las credenciales del job de publicación.
+La [imagen publicada](https://hub.docker.com/r/makalister2/docker-publish-assistant-demo) quedó identificada por el digest registrado en evidence/remote/latest/published-image.txt. El segundo job pudo recuperarla públicamente sin heredar las credenciales del job de publicación.
 
 ## 6. Ejecución desde el repositorio
 
@@ -126,13 +126,15 @@ La definición Compose organiza el servicio y su red en un host Ubuntu proporcio
 
 Se realizan doce observaciones nominales y se registran sus tiempos y resultados. La aceptación nominal requiere todas las respuestas favorables. Tres fallos consecutivos determinan un aviso crítico; esa regla no elimina fallos aislados ni convierte las muestras ausentes en respuestas correctas. Antes del cierre se conservan los logs y se intenta retirar el proyecto temporal.
 
-**Evidencias previstas:** referencia por digest, Compose aplicado, respuesta HTTP, informe de muestras, logs y cierre. La ejecución local de la imagen y la recuperación desde Docker Hub se acreditan por separado.
+**Evidencias registradas:** referencia por digest, Compose aplicado, respuesta HTTP, informe de muestras, logs y cierre. La ejecución local de la imagen y la recuperación desde Docker Hub se acreditan por separado.
 
 ## 7. Mantenimiento
 
 El recorrido de mantenimiento parte de un problema observado, una expectativa y una reproducción. La corrección debe ser pequeña y acompañarse de una prueba que vuelva a detectar el problema si se introduce de nuevo. El caso M01 relaciona el puerto confirmado con los archivos que utilizan ese dato.
 
 Las incidencias reales de implementación y su regresión se mantienen en `MANTENIMIENTO.md`. No se utiliza una corrección hipotética como si hubiera ocurrido. Cambios en el modelo, sus instrucciones, las herramientas y las plantillas también requieren repetir los casos pertinentes.
+
+La comprobación M05 utilizó archivos canario ficticios para revisar el contexto de construcción. Las exclusiones anteriores permitían incorporar credentials.json, id_rsa y nested/.env a una imagen de prueba del caso consumidor. Se añadieron patrones recursivos de nombres conocidos y casos de regresión. La imagen posterior excluyó los tres canarios y conservó package.json y server.js. La política no se presenta como detector universal de secretos.
 
 ## 8. Correspondencia con la primera parte
 
@@ -142,7 +144,7 @@ La organización usa tareas pequeñas con criterios de aceptación. Una propuest
 
 ## 9. Resultados y limitaciones
 
-El inventario `EVIDENCIAS.md` contiene el estado real de cada comprobación. La ejecución local consolidada aprobó 56 pruebas y las ejecuciones remotas CI y CD terminaron correctamente. El segundo job de CD recuperó la imagen por digest y registró doce observaciones favorables. El código disponible no se presenta como evidencia de una operación remota que todavía no se ha realizado.
+El inventario `EVIDENCIAS.md` contiene el estado real de cada comprobación. La ejecución final aprobó 88 pruebas y las ejecuciones remotas CI y CD terminaron correctamente sobre la revisión corregida. La primera ejecución histórica había aprobado 56 casos antes de ampliar la regresión. El segundo job de CD recuperó la imagen por digest y registró doce observaciones favorables. También se repitió el recorrido desde una clonación limpia de la revisión corregida: instalación, 88 pruebas, comprobación real del contexto y doce respuestas favorables con Compose. El código disponible no se presenta como evidencia de una operación remota que todavía no se ha realizado.
 
 Las fronteras de la demostración son una aplicación Node.js sencilla, una plataforma de imagen, un destino de publicación y un entorno de ejecución temporal. La disponibilidad del proveedor de IA, del motor Docker, de GitHub y del registro debe comprobarse en cada integración.
 

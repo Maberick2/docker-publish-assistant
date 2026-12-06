@@ -1,0 +1,8 @@
+{
+  "case": "missing-provider-configuration",
+  "expectedExit": 1,
+  "actualExit": 1,
+  "passed": true,
+  "providerRequest": "not-sent",
+  "message": "Error: Configura GEMINI_API_KEY y GEMINI_MODEL en tu terminal; no los escribas en el proyecto. Usa --offline para la demostración sin IA."
+}
