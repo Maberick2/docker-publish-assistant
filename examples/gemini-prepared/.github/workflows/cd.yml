@@ -1,0 +1,194 @@
+name: CD
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: cd-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      image_ref: ${{ steps.publish.outputs.image_ref }}
+    env:
+      IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Exigir CI aprobada para este mismo commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import * as fs from 'node:fs/promises';
+          function selectAcceptedRun(runs, { repository, sha, branch }) {
+            const eligible = runs.filter(r => r.head_sha === sha && r.head_branch === branch
+              && r.head_repository?.full_name === repository && r.repository?.full_name === repository
+              && r.path?.split('@')[0] === '.github/workflows/ci.yml'
+              && ['push', 'workflow_dispatch'].includes(r.event));
+            eligible.sort((a, b) => b.id - a.id);
+            const latest = eligible[0];
+            if (!latest || latest.status !== 'completed' || latest.conclusion !== 'success') {
+              throw new Error('CD bloqueado: la ejecución más reciente de CI para esta revisión no está aprobada.');
+            }
+            return { id: latest.id, sha, branch, repository, url: latest.html_url, conclusion: latest.conclusion };
+          }
+
+          async function verifyCI({ repository, sha, branch, token, fetchImpl = fetch }) {
+            if (!/^[\w.-]+\/[\w.-]+$/.test(repository ?? '') || !/^[a-f0-9]{40}$/.test(sha ?? '') || !branch || !token) {
+              throw new Error('Faltan repositorio, SHA, rama o token para verificar CI.');
+            }
+            const runs = [];
+            for (let page = 1; page <= 10; page++) {
+              const url = new URL(`https://api.github.com/repos/${repository}/actions/workflows/ci.yml/runs`);
+              for (const [key, value] of Object.entries({ head_sha: sha, branch, per_page: 100, page })) url.searchParams.set(key, value);
+              const response = await fetchImpl(url, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' }, signal: AbortSignal.timeout(20000) });
+              if (!response.ok) throw new Error(`No se pudo comprobar CI (HTTP ${response.status}).`);
+              const data = await response.json();
+              if (!Array.isArray(data.workflow_runs)) throw new Error('Respuesta de CI inválida.');
+              runs.push(...data.workflow_runs);
+              if (data.workflow_runs.length < 100) return selectAcceptedRun(runs, { repository, sha, branch });
+            }
+            throw new Error('Demasiadas ejecuciones para decidir CI de forma concluyente.');
+          }
+
+          const accepted = await verifyCI({repository:process.env.GITHUB_REPOSITORY,sha:process.env.GITHUB_SHA,branch:process.env.DEFAULT_BRANCH,token:process.env.GITHUB_TOKEN});
+          await fs.mkdir('evidence', {recursive:true});
+          await fs.writeFile('evidence/ci-gate.json', JSON.stringify(accepted,null,2));
+          console.log('La revisión tiene CI aprobada.');
+          NODE
+      - name: Validar destino Docker Hub
+        run: |
+          node --input-type=module <<'NODE'
+          if(!/^[a-z0-9][a-z0-9_-]*\/[a-z0-9][a-z0-9._-]*$/.test(process.env.IMAGE??'')) throw new Error('Configura DOCKERHUB_IMAGE como usuario/repositorio público de Docker Hub');
+          NODE
+      - name: Construir una sola imagen candidata
+        run: |
+          docker build --platform linux/amd64 -t "$IMAGE:sha-$GITHUB_SHA" . 2>&1 | tee evidence/build.txt
+          docker image inspect "$IMAGE:sha-$GITHUB_SHA" --format '{{.Id}}' > evidence/local-image-id.txt
+      - name: Comprobar la candidata antes de autenticar
+        env:
+          CHECK_URL: http://127.0.0.1:18080/salud
+        run: |
+          docker run -d --name cd-candidate -p 127.0.0.1:18080:3000 -e PORT=3000 "$IMAGE:sha-$GITHUB_SHA"
+          node --input-type=module <<'NODE'
+          for(let i=0;i<30;i++) {
+            try { const r=await fetch(process.env.CHECK_URL,{signal:AbortSignal.timeout(3000)});const text=await r.text();if(r.ok&&text.length){console.log('Candidata comprobada');process.exit(0);} } catch {}
+            await new Promise(r=>setTimeout(r,1000));
+          }
+          throw new Error('La candidata no respondió; publicación bloqueada');
+          NODE
+      - name: Autenticar con la acción oficial Docker Login Action
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Publicar la misma imagen y registrar su digest
+        id: publish
+        run: |
+          test "$(docker image inspect "$IMAGE:sha-$GITHUB_SHA" --format '{{.Id}}')" = "$(cat evidence/local-image-id.txt)"
+          docker push "$IMAGE:sha-$GITHUB_SHA" 2>&1 | tee evidence/push.txt
+          REFERENCE=$(docker image inspect "$IMAGE:sha-$GITHUB_SHA" --format '{{index .RepoDigests 0}}')
+          if ! [[ "$REFERENCE" =~ @sha256:[a-f0-9]{64}$ ]]; then echo 'No se obtuvo digest de publicación'; exit 1; fi
+          echo "image_ref=$REFERENCE" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$REFERENCE" > evidence/published-image.txt
+          printf '### Entrega\n- Commit: `%s`\n- Imagen: `%s`\n' "$GITHUB_SHA" "$REFERENCE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Conservar diagnóstico y retirar candidata
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker logs cd-candidate > evidence/candidate.txt 2>&1 || true
+          docker rm -f cd-candidate || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: cd-publish-${{ github.sha }}
+          path: evidence/
+          retention-days: 14
+  execute:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      APP_IMAGE: ${{ needs.publish.outputs.image_ref }}
+      COMPOSE_PROJECT_NAME: demo-${{ github.run_id }}-${{ github.run_attempt }}
+      CHECK_URL: http://127.0.0.1:18080/salud
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Recuperar imagen pública por digest y arrancar con Compose
+        run: |
+          mkdir -p evidence
+          docker compose -f compose.yaml pull
+          docker compose -f compose.yaml up -d --no-build
+          for attempt in $(seq 1 30); do if curl --fail --silent "$CHECK_URL" > evidence/start-response.txt; then exit 0; fi; sleep 1; done
+          echo 'La imagen recuperada no arrancó'; exit 1
+      - name: Observar doce muestras y registrar fallos
+        run: |
+          node --input-type=module <<'NODE'
+          import * as fs from 'node:fs/promises';
+          function classifySamples(samples, expected = 12) {
+            let consecutive = 0, critical = false;
+            for (const sample of samples) {
+              consecutive = sample.status === 'failed' ? consecutive + 1 : 0;
+              if (consecutive >= 3) critical = true;
+            }
+            return { expected, observed: samples.length, favorable: samples.filter(x => x.status === 'ok').length,
+              missing: Math.max(0, expected - samples.length) + samples.filter(x => x.status === 'missing').length,
+              critical, passed: samples.length === expected && samples.every(x => x.status === 'ok') };
+          }
+
+          async function monitor(url, { expected = 12, intervalMs = 1000, fetchImpl = fetch, wait = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+            const parsed = new URL(url);
+            if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('URL de comprobación no válida.');
+            const samples = [];
+            for (let i = 0; i < expected; i++) {
+              const started = Date.now();
+              try {
+                const response = await fetchImpl(url, { signal: AbortSignal.timeout(5000) });
+                samples.push({ index: i + 1, observedAt: new Date(started).toISOString(), durationMs: Date.now() - started, status: response.ok ? 'ok' : 'failed', httpStatus: response.status });
+                try { await response.body?.cancel(); } catch { /* Body disposal does not create another observation. */ }
+              } catch { samples.push({ index: i + 1, observedAt: new Date(started).toISOString(), durationMs: Date.now() - started, status: 'failed', error: 'Solicitud sin respuesta válida' }); }
+              if (i + 1 < expected) await wait(intervalMs);
+            }
+            return { url, ...classifySamples(samples, expected), samples };
+          }
+
+          const report = await monitor(process.env.CHECK_URL);
+          await fs.mkdir('evidence', {recursive:true});
+          await fs.writeFile('evidence/monitor.json', JSON.stringify(report,null,2));
+          if (!report.passed) process.exitCode=1;
+          NODE
+      - name: Guardar registros y retirar recursos propios
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker compose -f compose.yaml logs --no-color > evidence/compose.txt 2>&1 || true
+          docker compose -f compose.yaml ps -a > evidence/compose-state.txt 2>&1 || true
+          docker compose -f compose.yaml down --remove-orphans
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: cd-execution-${{ github.sha }}
+          path: evidence/
+          retention-days: 14

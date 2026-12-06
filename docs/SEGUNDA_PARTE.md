@@ -8,7 +8,7 @@ Proyecto de automatización · Docker Login Action
 **Profesor:** Elizondo Luna Francisco Javier  
 **Fecha de implementación:** diciembre de 2026
 
-Este archivo explica la implementación y distingue los resultados locales y remotos de la llamada real a Gemini, que permanece pendiente por falta de acceso al proveedor. Los registros saneados se conservan en evidence/local y evidence/remote.
+Este archivo explica la implementación y distingue los resultados locales y remotos de las pruebas contra Gemini real, diferenciadas de las simulaciones. Los registros saneados se conservan en evidence/local y evidence/remote.
 
 ## Índice
 
@@ -54,7 +54,7 @@ flowchart LR
 
 CI no utiliza el token de Docker Hub para publicar. En CD, construir y comprobar la imagen ocurre antes de la autenticación. Después del login, Docker publica el mismo objeto local. El segundo job recupera la imagen pública mediante su digest y utiliza Compose para iniciar la aplicación.
 
-La [ejecución CI](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674214741) y la [ejecución CD](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674363591) terminaron correctamente sobre la revisión registrada en evidence/remote/latest/provenance.json. El gate y el informe remoto se conservan como JSON.
+La [ejecución CI](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47713262888) y la [ejecución CD](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47713412774) terminaron correctamente sobre la revisión registrada en evidence/remote/latest/provenance.json. El gate y el informe remoto se conservan como JSON.
 
 ## 3. Proceso de desarrollo
 
@@ -148,11 +148,20 @@ El inventario `EVIDENCIAS.md` contiene el estado real de cada comprobación. La 
 
 Las fronteras de la demostración son una aplicación Node.js sencilla, una plataforma de imagen, un destino de publicación y un entorno de ejecución temporal. La disponibilidad del proveedor de IA, del motor Docker, de GitHub y del registro debe comprobarse en cada integración.
 
+### Verificación real de Gemini
+
+Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
+
+La suite actual tiene 91 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
+
 ## 10. Conclusión
 
 La implementación permite separar el análisis asistido por IA de las operaciones que verifican y distribuyen la aplicación. La propuesta de archivos se revisa antes de escribir y su funcionamiento se comprueba mediante herramientas. CI valida cambios del repositorio y CD organiza la publicación y ejecución sobre una revisión aceptada.
 
 Docker Login Action conserva una función concreta dentro del recorrido: autenticar con el registro. El agente aporta preparación y explicación, mientras las pruebas y los registros aportan evidencia técnica. El cierre completo de la entrega exige conservar tanto los resultados locales como los de publicación y recuperación externas.
+
+La aplicación preparada durante la prueba real de Gemini está en `examples/gemini-prepared/`. Sus archivos reproducen la propuesta validada y aplicada; las trazas saneadas del modelo están en `evidence/live/`.
+
 
 ## 11. Referencias
 
@@ -164,10 +173,3 @@ Docker Login Action conserva una función concreta dentro del recorrido: autenti
 - Reporte de análisis del proyecto Docker Login Action, primera parte del mismo equipo. Se utiliza para contrastar alcance y criterios, no como prueba de ejecución.
 
 Los reportes de otros equipos se consultaron únicamente como ejemplos de organización y explicación de evidencias. Sus capturas, cifras y ejecuciones no acreditan este proyecto.
-
-
-## Verificación real de Gemini
-
-Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
-
-La suite actual tiene 91 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.

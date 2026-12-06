@@ -1,27 +1,31 @@
 {
   "repositoryUrl": "https://github.com/Maberick2/docker-publish-assistant",
-  "commit": "e8671de98208364e59aaa370022f21ee2f9a25f1",
+  "commit": "b898cdd361b39d5b274e8bdbe1f5884ca2ec38d4",
   "ci": {
-    "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674214741",
-    "status": "success"
+    "status": "success",
+    "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47713262888"
   },
   "cd": {
-    "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674363591",
-    "status": "success"
+    "status": "success",
+    "url": "https://github.com/Maberick2/docker-publish-assistant/actions/runs/47713412774"
   },
   "image": {
     "url": "https://hub.docker.com/r/makalister2/docker-publish-assistant-demo",
-    "reference": "makalister2/docker-publish-assistant-demo@sha256:644c3a6e6f673627beb6048b00121d461b227688e9c2f8dc2f764a81b185d60c",
-    "digest": "sha256:644c3a6e6f673627beb6048b00121d461b227688e9c2f8dc2f764a81b185d60c"
+    "reference": "makalister2/docker-publish-assistant-demo@sha256:54330b97c674b0adc6798b9d5e8cdf8ae1243116896d2075ad5e9f4a6c691e7b",
+    "digest": "sha256:54330b97c674b0adc6798b9d5e8cdf8ae1243116896d2075ad5e9f4a6c691e7b"
   },
   "tests": {
-    "total": 88,
-    "passed": 88,
+    "total": 91,
+    "passed": 91,
     "failed": 0
   },
   "gemini": {
-    "status": "live-pending-user-key",
-    "model": null
+    "status": "live-tested",
+    "model": "gemini-4-hydrogen",
+    "casesPassed": 2,
+    "generatedFiles": 5,
+    "dockerObservations": 12,
+    "reportExplanation": "Servicio auxiliar devolvió HTTP 503 y tiempo de espera; no se presenta como respuesta aprobada."
   },
   "maintenance": {
     "before": "2 casos ficticios permitidos indebidamente",

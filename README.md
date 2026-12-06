@@ -127,8 +127,8 @@ Una comprobación anterior aprobó 88 pruebas de Vitest. La primera ejecución h
 
 ## Ejecuciones remotas comprobadas
 
-- [CI aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674214741).
-- [CD aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47674363591), con publicación y recuperación por digest en un runner distinto.
+- [CI aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47713262888).
+- [CD aprobada](https://github.com/Maberick2/docker-publish-assistant/actions/runs/47713412774), con publicación y recuperación por digest en un runner distinto.
 - [Imagen en Docker Hub](https://hub.docker.com/r/makalister2/docker-publish-assistant-demo).
 
 La revisión de código comprobada y su digest se conservan en `evidence/remote/latest/provenance.json`. El job de recuperación registró doce respuestas favorables. Estos enlaces corresponden a esa revisión; un commit posterior necesita sus propias comprobaciones. Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
@@ -141,3 +141,6 @@ La última revisión de código comprobada es `e8671de98208364e59aaa370022f21ee2
 Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
 
 La suite actual tiene 91 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
+
+
+La aplicación preparada durante la prueba real de Gemini está en `examples/gemini-prepared/`. Sus archivos reproducen la propuesta validada y aplicada; las trazas saneadas del modelo están en `evidence/live/`.
