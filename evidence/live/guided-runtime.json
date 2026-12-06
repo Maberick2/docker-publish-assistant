@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "analysisMode": "offline",
+  "observedAt": "2026-12-06T23:43:35.014Z",
+  "image": "docker-assistant-user:d6222ba1-257b-40ba-9965-d34696455d3f",
+  "project": "assistant-d6222ba1-257b-40ba-9965-d34696455d3f",
+  "build": "passed",
+  "runtime": "passed",
+  "cleanup": "passed",
+  "applicationUrl": "http://127.0.0.1:9513",
+  "imageId": "sha256:aa49bc92635365622d2dffc099b58a4c2b3d28f0a6bf03179c9332000073cf4a",
+  "smoke": {
+    "passed": true,
+    "attempt": 2,
+    "status": 200
+  },
+  "monitor": {
+    "url": "http://127.0.0.1:9513/salud",
+    "expected": 12,
+    "observed": 12,
+    "favorable": 12,
+    "missing": 0,
+    "critical": false,
+    "passed": true,
+    "samples": [
+      {
+        "index": 1,
+        "observedAt": "2026-12-06T23:43:43.134Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 2,
+        "observedAt": "2026-12-06T23:43:44.148Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 3,
+        "observedAt": "2026-12-06T23:43:45.162Z",
+        "durationMs": 8,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 4,
+        "observedAt": "2026-12-06T23:43:46.171Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 5,
+        "observedAt": "2026-12-06T23:43:47.184Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 6,
+        "observedAt": "2026-12-06T23:43:48.191Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 7,
+        "observedAt": "2026-12-06T23:43:49.210Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 8,
+        "observedAt": "2026-12-06T23:43:50.217Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 9,
+        "observedAt": "2026-12-06T23:43:51.224Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 10,
+        "observedAt": "2026-12-06T23:43:52.231Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 11,
+        "observedAt": "2026-12-06T23:43:53.248Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 12,
+        "observedAt": "2026-12-06T23:43:54.256Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      }
+    ]
+  },
+  "entrypoint": "npm start",
+  "interactiveTerminal": true,
+  "secretEchoed": false,
+  "providerIssue": "Gemini HTTP 503; se eligió explícitamente la práctica offline antes de generar y aplicar."
+}

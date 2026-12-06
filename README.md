@@ -6,6 +6,22 @@ Repositorio del proyecto: [Maberick2/docker-publish-assistant](https://github.co
 
 El agente usa Gemini mediante herramientas limitadas. No necesita modificar el repositorio oficial de Docker Login Action. La línea `uses: docker/login-action` aparece después, en el workflow de publicación, para iniciar sesión en Docker Hub. Esa acción no inicia al agente, no construye y no publica la imagen por sí sola.
 
+## Abrir el asistente con un solo comando
+
+En la carpeta del asistente ejecuta:
+
+```powershell
+npm start
+```
+
+En Windows también puedes abrir `Iniciar_Asistente.cmd` con doble clic. Necesitas Node.js 22 o superior y Docker Desktop con contenedores Linux para construir y ejecutar.
+
+El asistente pide la carpeta de tu aplicación (también acepta rutas entre comillas), ofrece Gemini o una práctica offline, solicita la clave de forma oculta si no está configurada, detecta el puerto o pregunta por él y prepara cinco archivos. Puedes revisar el contenido antes de autorizar su escritura. Después construye la imagen, arranca Compose con un puerto local disponible y realiza doce comprobaciones HTTP. Muestra el enlace de la aplicación; al pulsar Enter o cancelar retira únicamente los recursos de esa prueba. Los archivos y el resultado JSON quedan en tu proyecto.
+
+Si Gemini devuelve un error temporal, puedes reintentar, salir o elegir explícitamente la práctica offline. No se sustituye la IA sin avisarte. La clave introducida solo se conserva en memoria durante esa sesión; no se guarda en archivos ni se transmite al contenedor.
+
+El alcance sigue siendo Node.js HTTP sencillo con `package.json`, `package-lock.json` y `npm start`. La publicación en Docker Hub se realiza después mediante los workflows CI y CD separados, con las credenciales de Actions configuradas en el repositorio de la aplicación. El modo guiado no publica por sí solo.
+
 ## Recorrido
 
 ```mermaid
@@ -140,7 +156,7 @@ La última revisión de código comprobada es `e8671de98208364e59aaa370022f21ee2
 
 Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
 
-La suite actual tiene 91 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
+La suite actual tiene 102 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
 
 
 La aplicación preparada durante la prueba real de Gemini está en `examples/gemini-prepared/`. Sus archivos reproducen la propuesta validada y aplicada; las trazas saneadas del modelo están en `evidence/live/`.

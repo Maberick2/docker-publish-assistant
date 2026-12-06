@@ -5,6 +5,7 @@ import { stdin, stdout } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { analyzeProject, applyProposal, saveProposal, reviewProposal } from './core.js';
 import { explainReport } from './gemini.js';
+import { startWizard } from './wizard.js';
 
 function argumentsFor(args) {
   const positional = [], flags = {};
@@ -23,8 +24,9 @@ function argumentsFor(args) {
 export async function main(args = process.argv.slice(2)) {
   const { positional, flags } = argumentsFor(args);
   const [command, folder] = positional;
-  if (!command || flags['--help']) {
-    console.log('Asistente Docker local\n\n  analyze <carpeta> [--offline] [--port 3000] [--health-path /salud] [--start "npm start"]\n  apply <carpeta> --proposal <archivo.json> [--yes]\n  explain --report <informe.json> [--output <archivo.txt>]\n\nGemini: configura GEMINI_API_KEY y GEMINI_MODEL en el entorno. --offline no utiliza IA.\nNingún comando construye ni publica imágenes por sí mismo.');
+  if ((!command && !flags['--help']) || command === 'wizard') return startWizard();
+  if (flags['--help']) {
+    console.log('Asistente Docker local\n\n  npm start / wizard: inicio guiado, preparación y prueba Docker\n  analyze <carpeta> [--offline] [--port 3000] [--health-path /salud] [--start "npm start"]\n  apply <carpeta> --proposal <archivo.json> [--yes]\n  explain --report <informe.json> [--output <archivo.txt>]\n\nGemini: configura GEMINI_API_KEY y GEMINI_MODEL en el entorno. --offline no utiliza IA.\nanalyze y apply no construyen imágenes. El inicio guiado puede construir y ejecutar con aprobación; la publicación se realiza en CD.');
     return 0;
   }
   let terminal;

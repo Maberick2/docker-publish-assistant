@@ -68,7 +68,7 @@ export async function analyzeProject(folder, options = {}) {
     return propose({ summary: 'Modo offline determinista: configuración preparada sin llamada a IA. Las operaciones Docker siguen pendientes.' });
   }
   if (!facts.port && !options.askUser) return { ...base, facts, questions: [questions.port], summary: 'Confirma el puerto con --port antes de solicitar el análisis de IA no interactivo.' };
-  const result = await runAgent({ context: { inventory: files, facts, evidence, scope: 'Node HTTP stateless, npm start, package-lock.json', generatedFiles: [...allowedOutputs] }, readFile: trackedRead, askUser: ask, propose, request: options.request });
+  const result = await runAgent({ context: { inventory: files, facts, evidence, scope: 'Node HTTP stateless, npm start, package-lock.json', generatedFiles: [...allowedOutputs] }, readFile: trackedRead, askUser: ask, propose, request: options.request, signal: options.signal });
   return { ...result.proposal, audit: result.audit, interactionId: result.interactionId };
 }
 
