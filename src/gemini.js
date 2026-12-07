@@ -63,7 +63,7 @@ export async function runAgent({ context, readFile, askUser, propose, request = 
   const audit = [];
   for (let turn = 0; turn < maxTurns; turn++) {
     signal?.throwIfAborted();
-    const interaction = await request({ input, tools, ...(previous ? { previous_interaction_id: previous } : {}) }, { signal });
+    const interaction = await request({ input, tools, generation_config: { tool_choice: 'any' }, ...(previous ? { previous_interaction_id: previous } : {}) }, { signal });
     if (!interaction || !Array.isArray(interaction.steps)) throw new Error('Respuesta de Gemini sin pasos válidos');
     const calls = interaction.steps.filter(s => s.type === 'function_call');
     if (!calls.length) throw new Error('El modelo terminó sin una propuesta estructurada comprobable');

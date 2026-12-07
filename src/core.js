@@ -42,13 +42,18 @@ export async function analyzeProject(folder, options = {}) {
   const evidence = { startCommand: 'package.json scripts.start', port: options.port !== undefined ? 'confirmado por --port' : sourcePorts.size === 1 ? 'literal encontrado en fuente; verificar al ejecutar' : 'sin confirmar', healthPath: options.healthPath ? 'confirmado por --health-path' : 'ruta / elegida para el piloto; debe responder 2xx' };
   async function ask(field) {
     if (!Object.hasOwn(questions, field)) throw new Error('Pregunta fuera de los datos autorizados');
-    const response = options.askUser ? await options.askUser(questions[field], field) : null;
-    if (response === null || response === undefined || String(response).trim() === '') return { field, pending: true, question: questions[field] };
-    const value = field === 'port' ? Number(response) : String(response).trim();
-    validateFacts({ startCommand: 'npm start', port: field === 'port' ? value : facts.port || 1, healthPath: field === 'healthPath' ? value : facts.healthPath });
-    facts[field] = value;
-    evidence[field] = 'respuesta explícita del usuario';
-    return { field, value: facts[field] };
+    if (facts[field] !== null && facts[field] !== undefined && facts[field] !== '') return { field, value: facts[field], source: evidence[field], alreadyKnown: true };
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const hint = attempt ? field === 'port' ? ' Respuesta inválida: escribe solo un número entre 1 y 65535, por ejemplo 3000.' : ' Respuesta inválida: escribe una ruta existente que comience con /, por ejemplo /salud.' : '';
+      const response = options.askUser ? await options.askUser(questions[field] + hint, field) : null;
+      if (response === null || response === undefined || String(response).trim() === '') return { field, pending: true, question: questions[field] };
+      const value = field === 'port' ? Number(response) : String(response).trim();
+      try { validateFacts({ startCommand: 'npm start', port: field === 'port' ? value : facts.port || 1, healthPath: field === 'healthPath' ? value : facts.healthPath }); }
+      catch { if (attempt === 2) throw new Error('No se pudo confirmar un valor válido para ' + field + '.'); continue; }
+      facts[field] = value;
+      evidence[field] = 'respuesta explícita del usuario';
+      return { field, value: facts[field] };
+    }
   }
   async function propose(args = {}) {
     if (args.port !== undefined && args.port !== facts.port) throw new Error('El puerto propuesto no coincide con una fuente o confirmación del usuario');

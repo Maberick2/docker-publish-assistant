@@ -20,6 +20,8 @@ El asistente pide la carpeta de tu aplicación (también acepta rutas entre comi
 
 Si Gemini devuelve un error temporal, puedes reintentar, salir o elegir explícitamente la práctica offline. Para HTTP 429 se distingue cuota cero, cuota diaria, límite por minuto o causa no especificada según lo informado por Google. Si la cuota es cero o diaria, no se ofrece un reintento inmediato; el asistente muestra el enlace para consultar las cuotas del proyecto en AI Studio. No se sustituye la IA sin avisarte. En Windows puedes recordar la clave: se guarda cifrada con DPAPI para tu usuario en el almacenamiento local de la aplicación, fuera del repositorio. Se recupera automáticamente en las próximas sesiones. Si eliges no recordarla, solo se usa durante la sesión. No se introduce en el Dockerfile ni se transmite al contenedor. Para reemplazarla usa `npm start -- config`; para eliminar la copia guardada usa `npm start -- forget-key`. Las variables de entorno tienen prioridad cuando están configuradas.
 
+La ruta HTTP elegida debe existir en la aplicación: no crea un endpoint nuevo. En el tablero de tareas funcionan `/` y `/salud`; una ruta inventada como `/prueba` devuelve 404. El asistente valida el formato de las respuestas, reutiliza datos conocidos y registra el estado HTTP y la etapa del fallo en el informe de ejecución.
+
 El alcance sigue siendo Node.js HTTP sencillo con `package.json`, `package-lock.json` y `npm start`. La publicación en Docker Hub se realiza después mediante los workflows CI y CD separados, con las credenciales de Actions configuradas en el repositorio de la aplicación. El modo guiado no publica por sí solo.
 
 ## Recorrido
@@ -162,7 +164,7 @@ La última revisión de código comprobada es `e8671de98208364e59aaa370022f21ee2
 
 Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
 
-La suite actual tiene 122 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
+La suite actual tiene 127 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
 
 
 La aplicación preparada durante la prueba real de Gemini está en `examples/gemini-prepared/`. Sus archivos reproducen la propuesta validada y aplicada; las trazas saneadas del modelo están en `evidence/live/`.

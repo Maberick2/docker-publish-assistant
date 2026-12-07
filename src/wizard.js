@@ -8,6 +8,14 @@ import { buildAndRun } from './runtime.js';
 import { credentialStore, DEFAULT_GEMINI_MODEL } from './credentials.js';
 
 const yes = value => /^(s|si|sí)$/i.test(value.trim());
+async function askValid(ask, log, question, valid, hint) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const value = (await ask(question)).trim();
+    if (valid(value)) return value;
+    log(hint);
+  }
+  throw new Error('No se pudo confirmar la configuración. ' + hint);
+}
 async function chooseProject(ask, log) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -74,8 +82,13 @@ export async function runWizard({
       if (!env.GEMINI_API_KEY) throw new Error('No se indicó la clave de Gemini.');
       log('Modelo de Gemini: ' + env.GEMINI_MODEL);
     }
-    const port = (await ask('Puerto de la aplicación (Enter para detectarlo): ')).trim();
-    const healthPath = (await ask('Ruta para comprobar que responde [/]: ')).trim() || '/';
+    const port = await askValid(ask, log, 'Puerto: escribe solo el número, por ejemplo 3000 (Enter para detectarlo): ',
+      value => value === '' || /^\d+$/.test(value) && +value >= 1 && +value <= 65535,
+      'El puerto debe ser un número entre 1 y 65535, por ejemplo 3000. No escribas una dirección web ni «sí».');
+    log('La ruta de comprobación debe existir en tu aplicación; no crea una página nueva. En el ejemplo de tareas puedes usar /salud o /.');
+    const healthPath = await askValid(ask, log, 'Ruta existente para comprobar la aplicación [/]: ',
+      value => value === '' || /^\/[A-Za-z0-9/_-]*$/.test(value) && value.length <= 100,
+      'Escribe una ruta que comience con /, por ejemplo /salud, o pulsa Enter para usar la página principal /.') || '/';
     let proposal;
     for (let attempt = 0; attempt < 3; attempt++) {
       signal?.throwIfAborted();

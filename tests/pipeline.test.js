@@ -29,6 +29,18 @@ describe('CD requires exact, trusted and current CI', () => {
 });
 
 describe('supervision keeps failure and missing observations separate', () => {
+  it('explains that a 404 is a missing route and retains the checked URL', async () => {
+    let calls = 0;
+    try {
+      await smoke('http://localhost:3000/prueba', { attempts: 2, wait: async () => {}, fetchImpl: async () => {
+        calls++; return { ok: false, status: 404, text: async () => 'Not found' };
+      } });
+      throw new Error('Expected a failure');
+    } catch (error) {
+      expect(error.status).toBe(404); expect(error.url).toBe('http://localhost:3000/prueba');
+      expect(error.message).toContain('Esa ruta no existe'); expect(calls).toBe(2);
+    }
+  });
   it('requires all twelve favorable observations', () => expect(classifySamples(Array.from({ length: 12 }, () => ({ status: 'ok' })))).toMatchObject({ passed: true, critical: false, missing: 0 }));
   it('one failure fails acceptance without declaring a critical sequence', () => expect(classifySamples([{ status: 'failed' }, ...Array.from({ length: 11 }, () => ({ status: 'ok' }))])).toMatchObject({ passed: false, critical: false }));
   it('three consecutive confirmed failures raise a critical flag', () => expect(classifySamples(Array.from({ length: 12 }, () => ({ status: 'failed' })))).toMatchObject({ passed: false, critical: true }));

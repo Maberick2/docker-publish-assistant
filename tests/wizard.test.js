@@ -6,6 +6,7 @@ import { runWizard as actualRunWizard } from '../src/wizard.js';
 import { analyzeProject } from '../src/core.js';
 import { buildAndRun } from '../src/runtime.js';
 import { createInteraction, runAgent } from '../src/gemini.js';
+import { smoke } from '../scripts/smoke.js';
 
 // Tests must never load the developer's real credential store.
 const runWizard = options => actualRunWizard({ credentials: { supported: false, load: async () => null }, ...options });
@@ -108,6 +109,17 @@ test('an incorrect project folder can be corrected without restarting the assist
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 
+test('guided questions reject yes, full URLs and paths without a leading slash', async () => {
+  const folder = await fixture(); const logs = [];
+  try {
+    await runWizard({ env: {}, log: x => logs.push(x), ask: answers([folder, '2', 'si', 'http://127.0.0.1:45179/', '3000', 'mambo', '/salud', 'n', 'n']) });
+    const proposal = JSON.parse(await readFile(join(folder, '.docker-assistant/proposal.json')));
+    expect(proposal.facts).toMatchObject({ port: 3000, healthPath: '/salud' });
+    expect(logs.join('\n')).toContain('No escribas una dirección web');
+    expect(logs.join('\n')).toContain('no crea una página nueva');
+  } finally { await rm(folder, { recursive: true, force: true }); }
+});
+
 test.each(['daily', 'zero'])('does not suggest an immediate retry for %s quota exhaustion', async quotaKind => {
   const folder = await fixture(); let calls = 0; const prompts = [];
   try {
@@ -159,6 +171,16 @@ test('HTTP failure still closes the owned resources and records a failed runtime
     expect(calls.some(c => c.args.includes('down'))).toBe(true);
     const file = (await readdir(join(folder, '.docker-assistant'))).find(x => x.startsWith('runtime-'));
     expect(JSON.parse(await readFile(join(folder, '.docker-assistant', file)))).toMatchObject({ runtime: 'failed', cleanup: 'passed' });
+  });
+});
+
+test('HTTP 404 records the failed stage and status rather than claiming a build failure', async () => {
+  await runtimeFixture(async ({ folder, proposal, run }) => {
+    await expect(buildAndRun(folder, proposal, { ...passingChecks, run, check: url => smoke(url, {
+      attempts: 1, fetchImpl: async () => ({ ok: false, status: 404, text: async () => 'Not found' }),
+    }) })).rejects.toThrow('HTTP 404');
+    const file = (await readdir(join(folder, '.docker-assistant'))).find(x => x.startsWith('runtime-'));
+    expect(JSON.parse(await readFile(join(folder, '.docker-assistant', file)))).toMatchObject({ build: 'passed', runtime: 'failed', cleanup: 'passed', failure: { stage: 'http-check', httpStatus: 404 } });
   });
 });
 

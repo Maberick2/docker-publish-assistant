@@ -81,6 +81,27 @@ describe('preparación y confirmación', () => {
 });
 
 describe('datos faltantes y alcance', () => {
+  test('no vuelve a preguntar datos que ya conoce aunque el modelo lo solicite', async () => {
+    const askUser = vi.fn(() => { throw new Error('Pregunta duplicada'); });
+    let calls = 0;
+    const p = await analyzeProject(folder, { port: 3000, healthPath: '/salud', askUser, request: async body => {
+      expect(body.generation_config.tool_choice).toBe('any');
+      if (calls++ === 0) return { id: 'known', steps: [
+        { type: 'function_call', id: 'port', name: 'ask_user', arguments: { field: 'port' } },
+        { type: 'function_call', id: 'path', name: 'ask_user', arguments: { field: 'healthPath' } },
+      ] };
+      return { id: 'proposal', steps: [{ type: 'function_call', id: 'files', name: 'propose_files', arguments: { summary: 'Configuración propuesta', port: 3000, healthPath: '/salud' } }] };
+    } });
+    expect(p.status).toBe('ready'); expect(askUser).not.toHaveBeenCalled();
+    expect(p.facts).toMatchObject({ port: 3000, healthPath: '/salud' });
+  });
+  test('explica y permite corregir un puerto inválido antes de aceptarlo', async () => {
+    await fs.writeFile(path.join(folder, 'server.js'), 'server.listen(process.env.PORT)');
+    const responses = ['si', 'http://127.0.0.1:45179/', '3000']; const prompts = [];
+    const p = await analyzeProject(folder, { offline: true, healthPath: '/salud', askUser: async question => { prompts.push(question); return responses.shift(); } });
+    expect(p.facts.port).toBe(3000); expect(prompts).toHaveLength(3);
+    expect(prompts[1]).toContain('escribe solo un número');
+  });
   test('pregunta cuando el puerto no puede confirmarse', async () => {
     await fs.writeFile(path.join(folder, 'server.js'), 'server.listen(process.env.PORT)');
     const p = await offline();

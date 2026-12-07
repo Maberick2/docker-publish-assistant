@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-12-07T09:53:36.754Z",
+  "configurationMode": "offline",
+  "providerCalled": false,
+  "sourceProjectModified": false,
+  "incorrectRoute": {
+    "path": "/prueba",
+    "build": "passed",
+    "runtime": "failed",
+    "failure": {
+      "stage": "http-check",
+      "message": "El servidor respondió HTTP 404 al comprobar http://127.0.0.1:32713/prueba. Esa ruta no existe. Selecciona una ruta real de la aplicación, como / o /salud si están disponibles.",
+      "httpStatus": 404
+    },
+    "cleanup": "passed"
+  },
+  "correctRoute": {
+    "path": "/salud",
+    "build": "passed",
+    "runtime": "passed",
+    "favorable": 12,
+    "expected": 12,
+    "cleanup": "passed"
+  }
+}
