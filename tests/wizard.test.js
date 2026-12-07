@@ -108,6 +108,20 @@ test('an incorrect project folder can be corrected without restarting the assist
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 
+test.each(['daily', 'zero'])('does not suggest an immediate retry for %s quota exhaustion', async quotaKind => {
+  const folder = await fixture(); let calls = 0; const prompts = [];
+  try {
+    const code = await runWizard({ env: { GEMINI_API_KEY: 'synthetic-session-value' }, log: () => {},
+      ask: answers([folder, '1', '', '/salud', '2'], prompts),
+      analyze: async () => { calls++; const error = new Error('HTTP 429'); error.quotaKind = quotaKind; throw error; },
+    });
+    expect(code).toBe(2); expect(calls).toBe(1);
+    expect(prompts.at(-1).question).toContain('revisar las cuotas');
+    expect(prompts.at(-1).question).not.toContain('Reintentar');
+    expect(await readdir(folder)).not.toContain('.docker-assistant');
+  } finally { await rm(folder, { recursive: true, force: true }); }
+});
+
 async function runtimeFixture(callback) {
   const folder = await fixture();
   try {

@@ -85,6 +85,12 @@ export async function runWizard({
       } catch (error) {
         if (offline || !/HTTP (?:429|500|502|503|504)|timeout|timed out/i.test(error.message) || attempt === 2) throw error;
         log(error.message + '\nNo se han aplicado archivos.');
+        if (['zero', 'daily'].includes(error.quotaKind)) {
+          const decision = (await ask('1. Continuar en práctica OFFLINE, sin IA\n2. Salir y revisar las cuotas de Gemini\nElige [2]: ')).trim() || '2';
+          if (decision === '2') return 2;
+          if (decision !== '1') throw new Error('Opción no válida.');
+          offline = true; continue;
+        }
         const option = (await ask('1. Reintentar con Gemini\n2. Continuar en práctica OFFLINE, sin IA\n3. Salir\nElige [3]: ')).trim() || '3';
         if (option === '3') return 2;
         if (!['1', '2'].includes(option)) throw new Error('Opción no válida.');

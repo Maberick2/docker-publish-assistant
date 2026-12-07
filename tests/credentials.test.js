@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
 import { createCredentialStore } from '../src/credentials.js';
-import { createInteraction } from '../src/gemini.js';
+import { createInteraction, describeProviderError } from '../src/gemini.js';
 
 // Portable fake of the OS boundary. The real Windows DPAPI round trip is
 // checked separately on the user's computer, not represented by these mocks.
@@ -95,4 +95,27 @@ test.each([401, 403, 429])('does not retry credential or quota rejection HTTP %s
     calls++; return { ok: false, status };
   } })).rejects.toThrow('HTTP ' + status);
   expect(calls).toBe(1);
+});
+
+test.each([
+  ['Rate limit exceeded (limit: 0 requests per day on Free Tier)', 'zero'],
+  ['Quota exceeded for RequestsPerDayPerProjectPerModel', 'daily'],
+  ['Quota exceeded for RequestsPerMinute', 'minute'],
+  ['Resource exhausted', 'unknown'],
+])('classifies the provider quota cause: %s', async (message, kind) => {
+  const error = await describeProviderError({ status: 429, json: async () => ({ error: { message } }) }, 'test-model');
+  expect(error.quotaKind).toBe(kind);
+  expect(error.message).toContain('HTTP 429');
+  expect(error.message).toContain('https://aistudio.google.com/rate-limit');
+});
+
+test('structured quota violations identify zero quota even without a provider message', async () => {
+  const error = await describeProviderError({ status: 429, json: async () => ({ error: { details: [{ violations: [{ quotaValue: '0' }] }] } }) }, 'test-model');
+  expect(error.quotaKind).toBe('zero');
+});
+
+test('provider response text is never printed, including a reflected credential', async () => {
+  const error = await describeProviderError({ status: 429, json: async () => ({ error: { message: 'synthetic-private-key requests per minute' } }) }, 'test-model');
+  expect(error.message).not.toContain('synthetic-private-key');
+  expect(error.quotaKind).toBe('minute');
 });

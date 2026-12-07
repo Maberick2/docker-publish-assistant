@@ -2,6 +2,33 @@ import { containsSensitive } from './paths.js';
 import { credentialStore } from './credentials.js';
 import { setTimeout as delay } from 'node:timers/promises';
 const endpoint = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+export async function describeProviderError(response, model) {
+  let payload;
+  try { payload = await response.json?.(); } catch { /* An empty or non-JSON response still has an HTTP status. */ }
+  const details = Array.isArray(payload?.error?.details) ? payload.error.details : [];
+  const violations = details.flatMap(x => Array.isArray(x.violations) ? x.violations : []);
+  // Use provider text only to classify the cause. Never echo response bodies,
+  // which may contain identifiers, credentials or untrusted project content.
+  const hint = [payload?.error?.message, ...violations.flatMap(x => [x.quotaMetric, x.quotaId])].filter(x => typeof x === 'string').join(' ').slice(0, 10000);
+  let quotaKind = null;
+  let message = `Gemini rechazó la solicitud (HTTP ${response.status}); no se generó una propuesta válida.`;
+  if (response.status === 429) {
+    const zero = violations.some(x => x.quotaValue === '0' || x.quotaValue === 0) || /\blimit\s*[:=]\s*0\b|\bquota\s*[:=]\s*0\b/i.test(hint);
+    quotaKind = zero ? 'zero' : /per[ _-]?day|daily|requestsperday|tokensperday|\bRPD\b/i.test(hint) ? 'daily'
+      : /per[ _-]?minute|requestsperminute|tokensperminute|\bRPM\b|\bTPM\b/i.test(hint) ? 'minute' : 'unknown';
+    const causes = {
+      zero: 'Google indica que la cuota disponible para este modelo es 0. Reintentar de inmediato no resolverá este límite.',
+      daily: 'Google indica que se agotó una cuota diaria. Comprueba en AI Studio cuándo se restablece.',
+      minute: 'Google indica un límite temporal de solicitudes o tokens por minuto. Espera antes de reintentar.',
+      unknown: 'Google rechazó la solicitud por un límite de uso. La respuesta no permite distinguir si es temporal, diario o de acceso al modelo.',
+    };
+    message = `Gemini alcanzó un límite de uso (HTTP 429). ${causes[quotaKind]}\nModelo: ${model}. Revisa las cuotas del proyecto: https://aistudio.google.com/rate-limit`;
+  } else if (response.status === 503) message = 'Gemini no está disponible temporalmente (HTTP 503). No se generó una propuesta válida.';
+  else if ([401, 403].includes(response.status)) message = `Google rechazó la credencial o sus permisos (HTTP ${response.status}). Revisa la configuración de Gemini; no se generó una propuesta válida.`;
+  const error = new Error(message);
+  error.status = response.status; error.quotaKind = quotaKind; error.model = model;
+  return error;
+}
 export const tools = [
   { type: 'function', name: 'read_file', description: 'Lee un archivo permitido de la carpeta elegida, sin secretos.', parameters: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'], additionalProperties: false } },
   { type: 'function', name: 'ask_user', description: 'Solicita al usuario un dato concreto de configuración. No pide credenciales.', parameters: { type: 'object', properties: { field: { type: 'string', enum: ['port', 'healthPath'] } }, required: ['field'], additionalProperties: false } },
@@ -21,11 +48,11 @@ export async function createInteraction(body, { apiKey = process.env.GEMINI_API_
     const timeout = AbortSignal.timeout(60000);
     const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ ...body, model }), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
     if (response.ok) return response.json();
-    try { await response.body?.cancel(); } catch { /* Dispose without exposing provider response bodies. */ }
     if ([502, 503, 504].includes(response.status) && attempt < 2) {
+      try { await response.body?.cancel(); } catch { /* Dispose before retrying. */ }
       await waitForRetry(1000 * (attempt + 1)); continue;
     }
-    throw new Error(`Gemini rechazó la solicitud (HTTP ${response.status}); no se generó una propuesta válida.`);
+    throw await describeProviderError(response, model);
   }
 }
 
