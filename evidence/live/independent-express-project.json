@@ -1,0 +1,208 @@
+{
+  "observedAt": "2026-12-07T10:43:29.899Z",
+  "project": "imprenta-cotizaciones",
+  "purpose": "Cotizador de productos de imprenta",
+  "framework": "Express 5.3.0",
+  "originalFiles": [
+    ".gitignore",
+    "package-lock.json",
+    "package.json",
+    "public/app.js",
+    "public/index.html",
+    "public/styles.css",
+    "README.md",
+    "src/app.js",
+    "src/catalogo.json",
+    "src/precios.js",
+    "src/server.js",
+    "test/http.test.js",
+    "test/precios.test.js"
+  ],
+  "originalFileHashes": {
+    ".gitignore": "48d2b5319e28363bfebea9834707d43a8dbfe87c49a341548990c9d6f4706513",
+    "package-lock.json": "83c381aa55a60e336f70d1aa29e1f1d5974155391ba70867034fdc72b2c3e861",
+    "package.json": "40857078804c8570454ae87bf5415d70267bd913786ea88d813f083af98a09a2",
+    "public/app.js": "aaa4ce79c416058be4544e5b0461ee147aa4e017dd9e53d8c5539814457d6427",
+    "public/index.html": "d9bd451259ce144fc16ee0e6cc01a5adbd897d25574596113888810b3e23e4ec",
+    "public/styles.css": "7d95c0495a1a8e746641999e461a05c1f56fb762d4a4b10af19fde4bbcdbdd80",
+    "README.md": "4473eabec880b3a45c160a9fea022f4278a4acbb30aa21bc26cff6cb6935adaa",
+    "src/app.js": "f0058844ae35c532675ce50b9c32d71ba445f4f6bc7434dc392289c71183e91e",
+    "src/catalogo.json": "cb31303aba9ae1d2d8c10af9bc88f05a9ee69499f4b7a3f5b5c94c925ebb4405",
+    "src/precios.js": "0b46964e09e698b1d0c17a50e15550f2e58d2093b70178beaeb5cf2b5f2a3ea7",
+    "src/server.js": "4df93f0cdacc7198839139530fb5bf1bef0ee472326a1407ea9c1a8e9b4a8935",
+    "test/http.test.js": "858f5244b6750877d01b81c5b0dbd6c8f29bf88e7d536f9722ca0bfb488c4dda",
+    "test/precios.test.js": "c7f1227e7b8dc337ff57443a0fecdeb9856bd76b1989f41464cf602c87cb888e"
+  },
+  "originalSourceUnchanged": true,
+  "originalHasDockerFiles": false,
+  "applicationTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini",
+  "executionMode": "live-provider",
+  "facts": {
+    "startCommand": "npm start",
+    "port": 8080,
+    "healthPath": "/"
+  },
+  "evidence": {
+    "startCommand": "package.json scripts.start",
+    "port": "literal encontrado en fuente; verificar al ejecutar",
+    "healthPath": "confirmado por --health-path"
+  },
+  "audit": [
+    {
+      "tool": "read_file",
+      "path": "package.json",
+      "accepted": true
+    },
+    {
+      "tool": "read_file",
+      "path": "src/server.js",
+      "accepted": true
+    },
+    {
+      "tool": "ask_user",
+      "accepted": true
+    },
+    {
+      "tool": "ask_user",
+      "accepted": true
+    },
+    {
+      "tool": "propose_files",
+      "accepted": true
+    }
+  ],
+  "preparedFiles": [
+    {
+      "path": "Dockerfile",
+      "change": "create"
+    },
+    {
+      "path": ".dockerignore",
+      "change": "create"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "create"
+    },
+    {
+      "path": ".github/workflows/cd.yml",
+      "change": "create"
+    },
+    {
+      "path": "compose.yaml",
+      "change": "create"
+    }
+  ],
+  "build": "passed",
+  "runtime": "passed",
+  "monitor": {
+    "url": "http://127.0.0.1:12871/",
+    "expected": 12,
+    "observed": 12,
+    "favorable": 12,
+    "missing": 0,
+    "critical": false,
+    "passed": true,
+    "samples": [
+      {
+        "index": 1,
+        "observedAt": "2026-12-07T10:43:16.271Z",
+        "durationMs": 12,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 2,
+        "observedAt": "2026-12-07T10:43:17.292Z",
+        "durationMs": 10,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 3,
+        "observedAt": "2026-12-07T10:43:18.314Z",
+        "durationMs": 12,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 4,
+        "observedAt": "2026-12-07T10:43:19.332Z",
+        "durationMs": 9,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 5,
+        "observedAt": "2026-12-07T10:43:20.350Z",
+        "durationMs": 9,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 6,
+        "observedAt": "2026-12-07T10:43:21.369Z",
+        "durationMs": 8,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 7,
+        "observedAt": "2026-12-07T10:43:22.387Z",
+        "durationMs": 11,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 8,
+        "observedAt": "2026-12-07T10:43:23.405Z",
+        "durationMs": 10,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 9,
+        "observedAt": "2026-12-07T10:43:24.424Z",
+        "durationMs": 13,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 10,
+        "observedAt": "2026-12-07T10:43:25.443Z",
+        "durationMs": 8,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 11,
+        "observedAt": "2026-12-07T10:43:26.457Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 12,
+        "observedAt": "2026-12-07T10:43:27.467Z",
+        "durationMs": 10,
+        "status": "ok",
+        "httpStatus": 200
+      }
+    ]
+  },
+  "apiVerification": {
+    "homeStatus": 200,
+    "assetsStatus": 200,
+    "catalogProducts": 3,
+    "createQuoteStatus": 201,
+    "quoteTotalCentavos": 46980,
+    "invalidQuantityStatus": 400
+  },
+  "cleanup": "passed",
+  "scope": "Se probó esta aplicación Express sin base de datos ni compilación previa. No acredita compatibilidad universal ni publicación en un registro."
+}
