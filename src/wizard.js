@@ -5,7 +5,7 @@ import { stdin, stdout } from 'node:process';
 import { canonicalRoot, readSafe } from './paths.js';
 import { analyzeProject, saveProposal, reviewProposal, applyProposal } from './core.js';
 import { buildAndRun } from './runtime.js';
-import { credentialStore } from './credentials.js';
+import { credentialStore, DEFAULT_GEMINI_MODEL } from './credentials.js';
 
 const yes = value => /^(s|si|sí)$/i.test(value.trim());
 async function chooseProject(ask, log) {
@@ -27,7 +27,7 @@ async function chooseProject(ask, log) {
 export async function configureCredentials({ ask, log = console.log, credentials = credentialStore } = {}) {
   log('Configurar Gemini para este usuario de Windows. La clave se guardará cifrada fuera del proyecto.');
   const apiKey = (await ask('Nueva clave de Gemini (oculta): ', { secret: true })).trim();
-  const model = (await ask('Modelo [gemini-4-hydrogen]: ')).trim() || 'gemini-4-hydrogen';
+  const model = (await ask(`Modelo [${DEFAULT_GEMINI_MODEL}]: `)).trim() || DEFAULT_GEMINI_MODEL;
   await credentials.save({ apiKey, model });
   log('Configuración guardada. Ya puedes abrir el asistente sin volver a introducir la clave.');
   return 0;
@@ -60,7 +60,7 @@ export async function runWizard({
           log('Configuración guardada de Gemini cargada automáticamente.');
         }
       }
-      env.GEMINI_MODEL ||= 'gemini-4-hydrogen';
+      env.GEMINI_MODEL ||= DEFAULT_GEMINI_MODEL;
       if (!env.GEMINI_API_KEY) {
         env.GEMINI_API_KEY = (await ask('Clave de Gemini (oculta): ', { secret: true })).trim();
         if (env.GEMINI_API_KEY && credentials.supported) {
@@ -72,6 +72,7 @@ export async function runWizard({
         }
       }
       if (!env.GEMINI_API_KEY) throw new Error('No se indicó la clave de Gemini.');
+      log('Modelo de Gemini: ' + env.GEMINI_MODEL);
     }
     const port = (await ask('Puerto de la aplicación (Enter para detectarlo): ')).trim();
     const healthPath = (await ask('Ruta para comprobar que responde [/]: ')).trim() || '/';

@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-07T07:30:54.500Z",
+  "results": [
+    {
+      "model": "gemini-4-hydrogen",
+      "status": 429,
+      "quotaKind": "daily",
+      "message": "Gemini alcanzó un límite de uso (HTTP 429). Google indica que se agotó una cuota diaria. Comprueba en AI Studio cuándo se restablece.\nModelo: gemini-4-hydrogen. Revisa las cuotas del proyecto: https://aistudio.google.com/rate-limit"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "status": 503,
+      "quotaKind": null,
+      "message": "Gemini no está disponible temporalmente (HTTP 503). No se generó una propuesta válida."
+    }
+  ]
+}

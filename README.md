@@ -61,6 +61,12 @@ Con Docker iniciado, `npm run test:docker` comprueba dentro de una imagen real q
 
 Los casos con respuestas simuladas comprueban el programa sin llamar al proveedor. Una prueba simulada aprobada no acredita que una petición real a Gemini haya funcionado.
 
+## Modelo configurado y límites
+
+El modelo predeterminado es `gemini-3.1-flash-lite`, compatible con llamadas a funciones y disponible en el nivel gratuito de Google. Puedes consultar [sus capacidades](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) y [la disponibilidad del nivel gratuito](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite). El inicio guiado muestra el modelo que utiliza. Una configuración guardada o una variable de entorno explícita tiene prioridad sobre el modelo predeterminado.
+
+Se comprobó en vivo el recorrido con Flash-Lite: análisis de la aplicación de tareas, propuesta de cinco archivos, aplicación en una copia, construcción y ejecución con Docker y Compose y doce respuestas favorables. La evidencia está en `evidence/live/gemini-lite-live.json`. Durante el diagnóstico, Hydrogen devolvió cuota diaria agotada y Flash 3.8 devolvió indisponibilidad temporal; no son errores de las credenciales ni de Docker. Los modelos gratuitos también tienen cuotas: una ejecución del agente puede hacer varias solicitudes. El cambio de modelo no garantiza disponibilidad ilimitada ni activa facturación.
+
 ## Dos modos que conviene distinguir
 
 **Gemini:** el modelo participa en el análisis mediante llamadas a funciones. El programa controla las rutas y las operaciones permitidas. Las respuestas del modelo se validan antes de considerarse propuestas. El modelo propone datos y explica sus decisiones; el programa compone los cinco archivos mediante plantillas controladas, sin aceptar código arbitrario redactado por el modelo.

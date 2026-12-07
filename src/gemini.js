@@ -1,5 +1,5 @@
 import { containsSensitive } from './paths.js';
-import { credentialStore } from './credentials.js';
+import { credentialStore, DEFAULT_GEMINI_MODEL } from './credentials.js';
 import { setTimeout as delay } from 'node:timers/promises';
 const endpoint = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 export async function describeProviderError(response, model) {
@@ -39,7 +39,7 @@ export async function createInteraction(body, { apiKey = process.env.GEMINI_API_
   if (!apiKey || !model) {
     const saved = await credentials.load();
     apiKey ||= saved?.apiKey;
-    model ||= saved?.model || 'gemini-4-hydrogen';
+    model ||= saved?.model || DEFAULT_GEMINI_MODEL;
   }
   if (!apiKey) throw new Error('Configura Gemini con «npm start -- config», o usa el inicio guiado. También puedes usar GEMINI_API_KEY en el entorno.');
   if (!/^[A-Za-z0-9._/-]+$/.test(model)) throw new Error('Identificador de modelo inválido');

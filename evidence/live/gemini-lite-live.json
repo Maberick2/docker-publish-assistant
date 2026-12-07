@@ -1,0 +1,158 @@
+{
+  "observedAt": "2026-12-07T07:32:48.540Z",
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini",
+  "executionMode": "live-provider",
+  "status": "ready",
+  "audit": [
+    {
+      "tool": "read_file",
+      "path": "package.json",
+      "accepted": true
+    },
+    {
+      "tool": "read_file",
+      "path": "server.js",
+      "accepted": true
+    },
+    {
+      "tool": "ask_user",
+      "accepted": true
+    },
+    {
+      "tool": "ask_user",
+      "accepted": true
+    },
+    {
+      "tool": "propose_files",
+      "accepted": true
+    }
+  ],
+  "facts": {
+    "startCommand": "npm start",
+    "port": 3000,
+    "healthPath": "/salud"
+  },
+  "files": [
+    {
+      "path": "Dockerfile",
+      "change": "create"
+    },
+    {
+      "path": ".dockerignore",
+      "change": "create"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "create"
+    },
+    {
+      "path": ".github/workflows/cd.yml",
+      "change": "create"
+    },
+    {
+      "path": "compose.yaml",
+      "change": "create"
+    }
+  ],
+  "applied": true,
+  "build": "passed",
+  "runtime": "passed",
+  "cleanup": "passed",
+  "monitor": {
+    "url": "http://127.0.0.1:53934/salud",
+    "expected": 12,
+    "observed": 12,
+    "favorable": 12,
+    "missing": 0,
+    "critical": false,
+    "passed": true,
+    "samples": [
+      {
+        "index": 1,
+        "observedAt": "2026-12-07T07:32:33.946Z",
+        "durationMs": 8,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 2,
+        "observedAt": "2026-12-07T07:32:34.960Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 3,
+        "observedAt": "2026-12-07T07:32:35.969Z",
+        "durationMs": 10,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 4,
+        "observedAt": "2026-12-07T07:32:36.993Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 5,
+        "observedAt": "2026-12-07T07:32:38.006Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 6,
+        "observedAt": "2026-12-07T07:32:39.020Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 7,
+        "observedAt": "2026-12-07T07:32:40.031Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 8,
+        "observedAt": "2026-12-07T07:32:41.042Z",
+        "durationMs": 5,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 9,
+        "observedAt": "2026-12-07T07:32:42.056Z",
+        "durationMs": 6,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 10,
+        "observedAt": "2026-12-07T07:32:43.071Z",
+        "durationMs": 7,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 11,
+        "observedAt": "2026-12-07T07:32:44.081Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      },
+      {
+        "index": 12,
+        "observedAt": "2026-12-07T07:32:45.090Z",
+        "durationMs": 4,
+        "status": "ok",
+        "httpStatus": 200
+      }
+    ]
+  },
+  "configuredPersistently": true
+}

@@ -95,7 +95,7 @@ test('new users can remember a key once without exposing it in output', async ()
       credentials: { supported: true, load: async () => null, save: async value => { saved = value; } },
       analyze: (target, options) => analyzeProject(target, { ...options, offline: true }),
     });
-    expect(saved).toEqual({ apiKey: 'new-synthetic-value', model: 'gemini-4-hydrogen' });
+    expect(saved).toEqual({ apiKey: 'new-synthetic-value', model: 'gemini-3.1-flash-lite' });
     expect(env).toEqual({});
   } finally { await rm(folder, { recursive: true, force: true }); }
 });

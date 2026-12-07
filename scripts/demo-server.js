@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { analyzeProject, applyProposal, saveProposal } from '../src/core.js';
 import { smoke } from './smoke.js';
 import { monitor } from './monitor.js';
-import { credentialStore } from '../src/credentials.js';
+import { credentialStore, DEFAULT_GEMINI_MODEL } from '../src/credentials.js';
 
 const execute = promisify(execFile);
 export async function createDemo({ root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), port = 45179, credentials = credentialStore } = {}) {
@@ -20,7 +20,7 @@ export async function createDemo({ root = resolve(dirname(fileURLToPath(import.m
   await mkdir(base, { recursive: true });
   let folder, proposal;
   const saved = process.env.GEMINI_API_KEY ? null : await credentials.load();
-  const state = { busy: false, stage: 'initial', configured: Boolean(process.env.GEMINI_API_KEY || saved?.apiKey), model: process.env.GEMINI_MODEL || saved?.model || 'gemini-4-hydrogen', files: [], audit: [], events: [], appUrl: null, error: null, result: null };
+  const state = { busy: false, stage: 'initial', configured: Boolean(process.env.GEMINI_API_KEY || saved?.apiKey), model: process.env.GEMINI_MODEL || saved?.model || DEFAULT_GEMINI_MODEL, files: [], audit: [], events: [], appUrl: null, error: null, result: null };
   const record = message => state.events.push({ time: new Date().toISOString(), message });
   async function docker(args) {
     const env = { ...process.env, APP_IMAGE: image, APP_HOST_PORT: '45180' }; delete env.GEMINI_API_KEY; delete env.GOOGLE_API_KEY;

@@ -4,6 +4,8 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite';
+
 // DPAPI CurrentUser: the credential is usable by this Windows account only.
 // Plaintext travels through anonymous pipes, never command-line arguments.
 export async function windowsProtect(value, operation) {
