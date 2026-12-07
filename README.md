@@ -16,9 +16,9 @@ npm start
 
 En Windows también puedes abrir `Iniciar_Asistente.cmd` con doble clic. Necesitas Node.js 22 o superior y Docker Desktop con contenedores Linux para construir y ejecutar.
 
-El asistente pide la carpeta de tu aplicación (también acepta rutas entre comillas), ofrece Gemini o una práctica offline, solicita la clave de forma oculta si no está configurada, detecta el puerto o pregunta por él y prepara cinco archivos. Puedes revisar el contenido antes de autorizar su escritura. Después construye la imagen, arranca Compose con un puerto local disponible y realiza doce comprobaciones HTTP. Muestra el enlace de la aplicación; al pulsar Enter o cancelar retira únicamente los recursos de esa prueba. Los archivos y el resultado JSON quedan en tu proyecto.
+El asistente pide la carpeta de tu aplicación (también acepta rutas entre comillas), ofrece Gemini o una práctica offline, carga la clave guardada o la solicita de forma oculta si no está configurada, detecta el puerto o pregunta por él y prepara cinco archivos. Puedes revisar el contenido antes de autorizar su escritura. Después construye la imagen, arranca Compose con un puerto local disponible y realiza doce comprobaciones HTTP. Muestra el enlace de la aplicación; al pulsar Enter o cancelar retira únicamente los recursos de esa prueba. Los archivos y el resultado JSON quedan en tu proyecto.
 
-Si Gemini devuelve un error temporal, puedes reintentar, salir o elegir explícitamente la práctica offline. No se sustituye la IA sin avisarte. La clave introducida solo se conserva en memoria durante esa sesión; no se guarda en archivos ni se transmite al contenedor.
+Si Gemini devuelve un error temporal, puedes reintentar, salir o elegir explícitamente la práctica offline. No se sustituye la IA sin avisarte. En Windows puedes recordar la clave: se guarda cifrada con DPAPI para tu usuario en el almacenamiento local de la aplicación, fuera del repositorio. Se recupera automáticamente en las próximas sesiones. Si eliges no recordarla, solo se usa durante la sesión. No se introduce en el Dockerfile ni se transmite al contenedor. Para reemplazarla usa `npm start -- config`; para eliminar la copia guardada usa `npm start -- forget-key`. Las variables de entorno tienen prioridad cuando están configuradas.
 
 El alcance sigue siendo Node.js HTTP sencillo con `package.json`, `package-lock.json` y `npm start`. La publicación en Docker Hub se realiza después mediante los workflows CI y CD separados, con las credenciales de Actions configuradas en el repositorio de la aplicación. El modo guiado no publica por sí solo.
 
@@ -44,7 +44,7 @@ flowchart TD
 - Node.js compatible con el campo `engines` de `package.json` y npm.
 - Docker Desktop con el motor Linux en funcionamiento para las pruebas de contenedores.
 - Una aplicación Node.js HTTP sin base de datos indispensable, con `package.json`, archivo de bloqueo y comando de inicio.
-- Para IA real: acceso a Gemini y las variables de entorno `GEMINI_API_KEY` y `GEMINI_MODEL`. No pegues esas claves en los archivos del proyecto.
+- Para IA real: acceso a Gemini, mediante la configuración protegida del asistente o las variables de entorno `GEMINI_API_KEY` y `GEMINI_MODEL`. No pegues esas claves en los archivos del proyecto.
 - Para publicar: repositorio propio de GitHub, cuenta Docker Hub y repositorio de imagen público.
 
 ## Instalación y comprobaciones
@@ -156,7 +156,7 @@ La última revisión de código comprobada es `e8671de98208364e59aaa370022f21ee2
 
 Gemini real fue comprobado con gemini-4-hydrogen en dos escenarios: análisis de una aplicación y pregunta por el puerto ausente. La propuesta de cinco archivos se aplicó con autorización, se construyó y se ejecutó con Compose, obteniendo doce respuestas favorables. Las evidencias saneadas están en evidence/live/. La función auxiliar de explicación de informes encontró HTTP 503 y tiempos de espera del proveedor; no se considera aprobada en vivo. No se guardó la clave en el repositorio.
 
-La suite actual tiene 102 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
+La suite actual tiene 114 pruebas aprobadas. El modo offline y las pruebas con respuestas controladas siguen identificados por separado.
 
 
 La aplicación preparada durante la prueba real de Gemini está en `examples/gemini-prepared/`. Sus archivos reproducen la propuesta validada y aplicada; las trazas saneadas del modelo están en `evidence/live/`.

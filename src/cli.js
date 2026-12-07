@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { analyzeProject, applyProposal, saveProposal, reviewProposal } from './core.js';
 import { explainReport } from './gemini.js';
 import { startWizard } from './wizard.js';
+import { credentialStore } from './credentials.js';
 
 function argumentsFor(args) {
   const positional = [], flags = {};
@@ -24,9 +25,13 @@ function argumentsFor(args) {
 export async function main(args = process.argv.slice(2)) {
   const { positional, flags } = argumentsFor(args);
   const [command, folder] = positional;
+  if (command === 'config') return startWizard({ configureOnly: true });
+  if (command === 'forget-key') {
+    await credentialStore.remove(); console.log('Clave guardada eliminada de este equipo.'); return 0;
+  }
   if ((!command && !flags['--help']) || command === 'wizard') return startWizard();
   if (flags['--help']) {
-    console.log('Asistente Docker local\n\n  npm start / wizard: inicio guiado, preparación y prueba Docker\n  analyze <carpeta> [--offline] [--port 3000] [--health-path /salud] [--start "npm start"]\n  apply <carpeta> --proposal <archivo.json> [--yes]\n  explain --report <informe.json> [--output <archivo.txt>]\n\nGemini: configura GEMINI_API_KEY y GEMINI_MODEL en el entorno. --offline no utiliza IA.\nanalyze y apply no construyen imágenes. El inicio guiado puede construir y ejecutar con aprobación; la publicación se realiza en CD.');
+    console.log('Asistente Docker local\n\n  npm start / wizard: inicio guiado, preparación y prueba Docker\n  config: guardar o reemplazar la clave protegida\n  forget-key: eliminar la clave guardada\n  analyze <carpeta> [--offline] [--port 3000] [--health-path /salud] [--start "npm start"]\n  apply <carpeta> --proposal <archivo.json> [--yes]\n  explain --report <informe.json> [--output <archivo.txt>]\n\nGemini: usa config para guardar la clave en Windows o configura GEMINI_API_KEY y GEMINI_MODEL en el entorno. --offline no utiliza IA.\nanalyze y apply no construyen imágenes. El inicio guiado puede construir y ejecutar con aprobación; la publicación se realiza en CD.');
     return 0;
   }
   let terminal;

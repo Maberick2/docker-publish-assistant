@@ -1,18 +1,32 @@
 import { containsSensitive } from './paths.js';
+import { credentialStore } from './credentials.js';
+import { setTimeout as delay } from 'node:timers/promises';
 const endpoint = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 export const tools = [
   { type: 'function', name: 'read_file', description: 'Lee un archivo permitido de la carpeta elegida, sin secretos.', parameters: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'], additionalProperties: false } },
   { type: 'function', name: 'ask_user', description: 'Solicita al usuario un dato concreto de configuración. No pide credenciales.', parameters: { type: 'object', properties: { field: { type: 'string', enum: ['port', 'healthPath'] } }, required: ['field'], additionalProperties: false } },
   { type: 'function', name: 'propose_files', description: 'Prepara una propuesta revisable mediante plantillas controladas. No escribe ni ejecuta archivos.', parameters: { type: 'object', properties: { summary: { type: 'string' }, port: { type: 'integer' }, healthPath: { type: 'string' } }, required: ['summary', 'port', 'healthPath'], additionalProperties: false } },
 ];
-export async function createInteraction(body, { apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL, fetchImpl = fetch, signal } = {}) {
+export async function createInteraction(body, { apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL, fetchImpl = fetch, signal, credentials = credentialStore, waitForRetry = ms => delay(ms, undefined, { signal }) } = {}) {
   signal?.throwIfAborted();
-  if (!apiKey || !model) throw new Error('Configura GEMINI_API_KEY y GEMINI_MODEL en tu terminal; no los escribas en el proyecto. Usa --offline para la demostración sin IA.');
+  if (!apiKey || !model) {
+    const saved = await credentials.load();
+    apiKey ||= saved?.apiKey;
+    model ||= saved?.model || 'gemini-4-hydrogen';
+  }
+  if (!apiKey) throw new Error('Configura Gemini con «npm start -- config», o usa el inicio guiado. También puedes usar GEMINI_API_KEY en el entorno.');
   if (!/^[A-Za-z0-9._/-]+$/.test(model)) throw new Error('Identificador de modelo inválido');
-  const timeout = AbortSignal.timeout(60000);
-  const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ ...body, model }), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
-  if (!response.ok) throw new Error(`Gemini rechazó la solicitud (HTTP ${response.status}); no se generó una propuesta válida.`);
-  return response.json();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    signal?.throwIfAborted();
+    const timeout = AbortSignal.timeout(60000);
+    const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ ...body, model }), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
+    if (response.ok) return response.json();
+    try { await response.body?.cancel(); } catch { /* Dispose without exposing provider response bodies. */ }
+    if ([502, 503, 504].includes(response.status) && attempt < 2) {
+      await waitForRetry(1000 * (attempt + 1)); continue;
+    }
+    throw new Error(`Gemini rechazó la solicitud (HTTP ${response.status}); no se generó una propuesta válida.`);
+  }
 }
 
 export async function runAgent({ context, readFile, askUser, propose, request = createInteraction, maxTurns = 12, signal }) {

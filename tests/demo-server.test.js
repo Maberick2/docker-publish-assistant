@@ -12,7 +12,7 @@ test('local demonstration rejects unauthorised mutations and applies only in ord
   for (const file of ['package.json', 'package-lock.json', 'server.js', 'server.test.js']) {
     await copyFile(resolve('examples/node-http', file), join(root, 'examples/node-http', file));
   }
-  const demo = await createDemo({ root, port: 0 });
+  const demo = await createDemo({ root, port: 0, credentials: { load: async () => ({ apiKey: 'synthetic-dashboard-value', model: 'test-model' }) } });
   const post = (action, headers = {}, body = {}) => fetch(demo.url + '/api/' + action, {
     method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body),
   });
@@ -35,7 +35,10 @@ test('local demonstration rejects unauthorised mutations and applies only in ord
     expect(await readdir(join(root, '.demo', folders[0]))).toEqual(['package-lock.json', 'package.json', 'server.js', 'server.test.js']);
     const response = await fetch(demo.url + '/api/state');
     expect(response.headers.get('cache-control')).toBe('no-store');
-    expect(JSON.stringify(await response.json())).not.toContain(demo.token);
+    const state = await response.json();
+    expect(state.configured).toBe(true);
+    expect(JSON.stringify(state)).not.toContain(demo.token);
+    expect(JSON.stringify(state)).not.toContain('synthetic-dashboard-value');
     const html = await (await fetch(demo.url)).text();
     expect(html).not.toContain('__TOKEN__');
     expect(html).toContain('Gemini real');

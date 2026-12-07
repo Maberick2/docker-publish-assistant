@@ -8,9 +8,10 @@ import { promisify } from 'node:util';
 import { analyzeProject, applyProposal, saveProposal } from '../src/core.js';
 import { smoke } from './smoke.js';
 import { monitor } from './monitor.js';
+import { credentialStore } from '../src/credentials.js';
 
 const execute = promisify(execFile);
-export async function createDemo({ root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), port = 45179 } = {}) {
+export async function createDemo({ root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), port = 45179, credentials = credentialStore } = {}) {
   const token = randomBytes(24).toString('hex');
   const id = randomBytes(6).toString('hex');
   const image = `docker-assistant-visible:${id}`;
@@ -18,7 +19,8 @@ export async function createDemo({ root = resolve(dirname(fileURLToPath(import.m
   const base = join(root, '.demo');
   await mkdir(base, { recursive: true });
   let folder, proposal;
-  const state = { busy: false, stage: 'initial', configured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL), model: process.env.GEMINI_MODEL || null, files: [], audit: [], events: [], appUrl: null, error: null, result: null };
+  const saved = process.env.GEMINI_API_KEY ? null : await credentials.load();
+  const state = { busy: false, stage: 'initial', configured: Boolean(process.env.GEMINI_API_KEY || saved?.apiKey), model: process.env.GEMINI_MODEL || saved?.model || 'gemini-4-hydrogen', files: [], audit: [], events: [], appUrl: null, error: null, result: null };
   const record = message => state.events.push({ time: new Date().toISOString(), message });
   async function docker(args) {
     const env = { ...process.env, APP_IMAGE: image, APP_HOST_PORT: '45180' }; delete env.GEMINI_API_KEY; delete env.GOOGLE_API_KEY;

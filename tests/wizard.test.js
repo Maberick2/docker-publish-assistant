@@ -2,10 +2,13 @@ import { test, expect } from 'vitest';
 import { mkdtemp, copyFile, rm, readFile, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { runWizard } from '../src/wizard.js';
+import { runWizard as actualRunWizard } from '../src/wizard.js';
 import { analyzeProject } from '../src/core.js';
 import { buildAndRun } from '../src/runtime.js';
 import { createInteraction, runAgent } from '../src/gemini.js';
+
+// Tests must never load the developer's real credential store.
+const runWizard = options => actualRunWizard({ credentials: { supported: false, load: async () => null }, ...options });
 
 async function fixture() {
   const folder = await mkdtemp(join(tmpdir(), 'guided application '));
@@ -66,6 +69,42 @@ test('offline recovery requires an explicit choice and keeps its mode in the sav
     });
     expect(calls).toEqual([false, true]);
     expect(JSON.parse(await readFile(join(folder, '.docker-assistant/proposal.json'))).executionMode).toBe('offline');
+  } finally { await rm(folder, { recursive: true, force: true }); }
+});
+
+test('a stored key is used without asking for it and is removed from session environment afterwards', async () => {
+  const folder = await fixture(); const env = {}, prompts = [], logs = [];
+  try {
+    await runWizard({ env, log: x => logs.push(x), ask: answers([folder, '1', '', '/salud', 'n', 'n'], prompts),
+      credentials: { load: async () => ({ apiKey: 'stored-private-value', model: 'stored-model' }) },
+      analyze: async (target, options) => {
+        expect(env.GEMINI_API_KEY).toBe('stored-private-value'); expect(env.GEMINI_MODEL).toBe('stored-model');
+        return analyzeProject(target, { ...options, offline: true });
+      },
+    });
+    expect(prompts.some(x => x.secret)).toBe(false);
+    expect(logs.join('\n')).not.toContain('stored-private-value');
+    expect(env).toEqual({});
+  } finally { await rm(folder, { recursive: true, force: true }); }
+});
+
+test('new users can remember a key once without exposing it in output', async () => {
+  const folder = await fixture(); let saved; const env = {};
+  try {
+    await runWizard({ env, log: () => {}, ask: answers([folder, '1', 'new-synthetic-value', '', '', '/salud', 'n', 'n']),
+      credentials: { supported: true, load: async () => null, save: async value => { saved = value; } },
+      analyze: (target, options) => analyzeProject(target, { ...options, offline: true }),
+    });
+    expect(saved).toEqual({ apiKey: 'new-synthetic-value', model: 'gemini-4-hydrogen' });
+    expect(env).toEqual({});
+  } finally { await rm(folder, { recursive: true, force: true }); }
+});
+
+test('an incorrect project folder can be corrected without restarting the assistant', async () => {
+  const folder = await fixture(); const logs = [];
+  try {
+    const code = await runWizard({ env: {}, log: x => logs.push(x), ask: answers([join(folder, 'does-not-exist'), folder, '2', '', '/', 'n', 'n']) });
+    expect(code).toBe(0); expect(logs.join('\n')).toContain('No pude abrir');
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 
